@@ -10,7 +10,7 @@ Cài thư viện trước và đặt biến `$kittiZip` theo [README](../README.
 | **0:30–1:05** | Chạy lại gộp và thống kê. Chỉ ra 480 ảnh, 120 nhóm thời điểm đủ bốn camera và 1 cụm ước lượng của đoạn xe đứng yên. |
 | **1:05–1:45** | Mở cặp `image_00/0` và `image_03/119`. “Thuật toán giữ cùng cụm ngã tư. Vũ gán `near_duplicate=false` vì góc máy và xe ở tiền cảnh thay đổi.” |
 | **1:45–2:30** | Chỉ vào `ngay_nang` trên biểu đồ. Quota 2, gap theo ảnh 0, gap sau gộp 1 theo ước lượng. Bảy ô trống thiếu 12 lượt. |
-| **2:30–3:00** | Nêu giới hạn một chuyến, 0 cảnh xác minh và chưa có cặp khác cảnh. Trình bày kế hoạch thu bù các ô có gap 2 trước, đối chiếu nguồn, điều kiện và mã cảnh trước khi đếm. |
+| **2:30–3:00** | Nêu giới hạn một chuyến, 0 cảnh xác minh và chưa có cặp khác cảnh. Kết thúc bằng kế hoạch thu bù: ưu tiên các ô có gap 2, sau đó đối chiếu nguồn, điều kiện và mã cảnh trước khi đếm. |
 
 ### Lệnh trên sân khấu
 
@@ -24,7 +24,7 @@ Nếu máy demo gặp lỗi đọc ZIP, trình bày từ các bảng đã lưu, 
 
 ### Checklist bàn giao của Phúc
 
-Trước khi trình bày, kiểm tra ba điểm chính: biểu đồ `coverage_gap.png` hiển thị gap của từng ô; phần kết luận phân biệt rõ kết quả theo ảnh với kết quả sau khi gộp cảnh; và phần giới hạn nêu rõ hiện mới có một cụm cảnh ước lượng, chưa có cảnh xác minh độc lập. Khi kết thúc, nhấn mạnh kế hoạch ưu tiên bổ sung các ô đang thiếu hai cảnh trước.
+Trước khi trình bày, kiểm tra ba điểm chính: biểu đồ `coverage_gap.png` hiển thị gap của từng ô; phần kết luận phân biệt kết quả theo ảnh với kết quả sau khi gộp cảnh; và phần giới hạn nêu rõ hiện mới có một cụm cảnh ước lượng, chưa có cảnh xác minh độc lập. Khi kết thúc, nhấn mạnh thứ tự ưu tiên bổ sung các ô đang thiếu hai cảnh trước.
 
 ### Tìm đúng ảnh của cặp minh họa
 

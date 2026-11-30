@@ -56,9 +56,9 @@ Ghép một-một theo timestamp gần nhất trong 10 ms quanh `image_02`. Tron
 
 ## 5. Kiểm cặp, giới hạn và kế hoạch thu bù
 
-Vũ kiểm trực quan **8 cặp được chọn**. Cả 8 cùng cụm bối cảnh. Có **5 cặp gần trùng** và **3 cặp khác nhau về thị giác**. Ở cặp `image_00/0` và `image_03/119`, hai khung cùng quan sát ngã tư nhưng góc máy và xe ở tiền cảnh thay đổi. Ba cặp khác biệt này minh họa khoảng cách giữa tiêu chí cùng cảnh và độ giống ảnh. Tập kiểm hiện chưa có cặp thuộc hai cảnh khác nhau để đánh giá lỗi gộp qua ranh giới cảnh. [Nhãn và lý do kiểm](evidence/classification_verification_notes.md#kiem-tra-thi-giac) · [Minh chứng từng cặp](evidence/pairs.csv)
+Vũ kiểm trực quan **8 cặp được chọn**. Cả 8 cặp đều nằm trong cùng cụm bối cảnh, gồm **5 cặp gần trùng** và **3 cặp khác nhau về thị giác**. Với cặp `image_00/0` và `image_03/119`, hai khung vẫn cùng ghi nhận một ngã tư, nhưng góc máy và xe ở tiền cảnh thay đổi. Ba cặp khác biệt này cho thấy tiêu chí cùng cảnh không hoàn toàn trùng với độ giống ảnh. Tập kiểm hiện chưa có cặp thuộc hai cảnh khác nhau để đánh giá lỗi gộp qua ranh giới cảnh. [Nhãn và lý do kiểm](evidence/classification_verification_notes.md#kiem-tra-thi-giac) · [Minh chứng từng cặp](evidence/pairs.csv)
 
-Trong bốn cặp cùng camera Vũ đánh dấu gần trùng, pHash chỉ chọn **1/4**. Các cặp `image_02` 0/10, 0/50 và 0/119 có Hamming 14, vượt ngưỡng 5. Kết quả này thuộc các cặp đã chọn của một chuyến xe đứng yên khoảng 12 giây, nên chưa đại diện cho các chuyến hoặc điều kiện khác. [Khoảng cách từng cặp](outputs/pair_metrics.csv)
+Trong bốn cặp cùng camera được Vũ đánh dấu gần trùng, pHash chỉ chọn **1/4**. Ba cặp `image_02` 0/10, 0/50 và 0/119 có Hamming 14, vượt ngưỡng 5. Đây là các cặp được chọn trong một chuyến xe đứng yên khoảng 12 giây, vì vậy chưa đủ đại diện cho các chuyến hoặc điều kiện khác. [Khoảng cách từng cặp](outputs/pair_metrics.csv)
 
 | Ưu tiên | Ô cần bổ sung | Mục tiêu |
 |---|---|---|
@@ -66,11 +66,11 @@ Trong bốn cặp cùng camera Vũ đánh dấu gần trùng, pHash chỉ chọn
 | 2 | `ngay_suong`, `dem_suong` | Một cảnh xác minh cho mỗi ô |
 | 3 | `ngay_nang` | Xác minh cảnh hiện có và bổ sung đủ quota 2 |
 
-Nguồn dự kiến là các chuyến khác có quyền sử dụng phù hợp hoặc dữ liệu nhóm được phép tự thu ở điều kiện còn thiếu. Với mỗi ứng viên, ghi nguồn, quyền, ID chuyến và timestamp. Kiểm tra thời điểm, thời tiết và dấu mốc hiện trường để xác nhận cảnh mới trước khi tính lại gap. Khi có từ hai cảnh xác minh, lấy thêm cặp khác cảnh để kiểm lỗi gộp qua ranh giới.
+Ưu tiên lấy nguồn từ các chuyến khác có quyền sử dụng phù hợp hoặc dữ liệu nhóm được phép tự thu ở các điều kiện còn thiếu. Mỗi ứng viên cần ghi nguồn, quyền, ID chuyến và timestamp. Trước khi tính lại gap, kiểm tra thời điểm, thời tiết và dấu mốc hiện trường để xác nhận đây là cảnh mới. Khi một ô có từ hai cảnh xác minh, lấy thêm cặp khác cảnh để kiểm lỗi gộp qua ranh giới.
 
 ## 6. Demo và đóng góp
 
-Demo 3 phút đi từ câu hỏi nghiên cứu, lệnh chạy lại và cặp ảnh kiểm đến biểu đồ gap và kế hoạch thu bù. [Kịch bản demo](docs/demo.md)
+Kịch bản demo 3 phút trình bày lần lượt câu hỏi nghiên cứu, lệnh chạy lại, cặp ảnh kiểm, biểu đồ gap và kế hoạch thu bù. [Kịch bản demo](docs/demo.md)
 
 | Thành viên | Phần bàn giao |
 |---|---|
