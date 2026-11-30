@@ -2,7 +2,7 @@
 
 Nhóm **2A202603129**, đề D. Phần này tích hợp các bảng của Văn/Vũ với code Phách; giữ nhãn và cấu hình thực nghiệm đã bàn giao. Không tự nâng cụm ước lượng thành cảnh xác minh.
 
-Đã ghép báo cáo và demo của Phúc tại main `fc6fe14`, xử lý năm tệp sửa trùng và hoàn thiện notebook. Hồ sơ có trạng thái `completed` cho phần thực nghiệm/tài liệu. Gửi bài và trình bày trực tiếp là bước của nhóm theo thông báo Lab Coach.
+Đã ghép báo cáo và demo của Phúc tại main `fc6fe14`, xử lý năm tệp sửa trùng và hoàn thiện notebook. Hồ sơ có trạng thái `completed` cho phần thực nghiệm và tài liệu. Nhóm gửi bài theo thông báo của Lab Coach.
 
 ## Dữ liệu và lần chạy trên máy Minh
 
@@ -76,4 +76,4 @@ Quyết định cùng bối cảnh khác với độ giống ảnh. Hai camera c
 
 **Minh đã tích hợp:** cấu hình, báo cáo, môi trường thực tế, notebook, kiểm tra nhất quán và bộ kiểm thử. Notebook được chạy từ đầu; biểu đồ gap chỉ là thống kê, không chứa ảnh gốc. Manifest giữ `share_allowed=no` và ZIP/cấu hình máy riêng nằm ngoài Git. `completed` không thay đổi `scene_basis=estimate` hay khẳng định đã có nhãn chuẩn.
 
-**Khi gửi bài:** dùng link repo hoặc notebook mà người chấm có quyền xem, theo kênh/hạn/ai gửi do Lab Coach thông báo. Chuẩn bị ZIP trên máy demo và tập nói theo `docs/demo.md`. Việc chạy lại notebook không được ghi thành đã trình bày trực tiếp trên lớp. Git stash giữ các bản dự phòng trước tích hợp; chưa tự push lên GitHub.
+**Khi gửi bài:** dùng link repo hoặc notebook mà người chấm có quyền xem, theo kênh, hạn và người gửi do Lab Coach thông báo. Chuẩn bị ZIP và chạy lại theo [hướng dẫn demo](demo.md) để đối chiếu đầu ra. Git stash giữ các bản dự phòng trước tích hợp.

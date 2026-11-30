@@ -77,16 +77,16 @@ Trong bốn cặp cùng camera được Vũ đánh dấu gần trùng, pHash ch�
 
 ## 6. Demo và đóng góp
 
-Kịch bản demo 3 phút trình bày lần lượt câu hỏi nghiên cứu, lệnh chạy lại, cặp ảnh kiểm, biểu đồ gap và kế hoạch thu bù. [Kịch bản demo](docs/demo.md)
+Để chạy demo, dùng notebook tích hợp hoặc PowerShell để gộp cảnh từ ZIP `0017`, tính độ phủ, tạo biểu đồ và kiểm tra hồ sơ. Đối chiếu đầu ra với **480 ảnh, 120 nhóm thời điểm và 1 cụm cảnh ước lượng**. [Hướng dẫn chạy demo](docs/demo.md)
 
-Minh đã chạy lại toàn bộ các ô code notebook và các lệnh tạo kết quả trên máy bằng ZIP 480 ảnh. Đây là kiểm tra quy trình chạy; không thay cho buổi trình bày trực tiếp của nhóm. Biên bản tích hợp ghi số kiểm thử và checksum các tệp kết quả, không lưu ảnh gốc.
+Minh đã chạy toàn bộ notebook và các lệnh tạo kết quả trên máy bằng ZIP 480 ảnh. [Biên bản tích hợp](outputs/integration_verification.json) ghi kết quả kiểm thử và checksum các tệp đầu ra.
 
 | Thành viên | Phần bàn giao |
 |---|---|
 | Văn | Nguồn KITTI, manifest và hướng dẫn xác minh, giải nén |
 | Vũ | Phân loại điều kiện, quota, nhãn 8 cặp và biên bản xác nhận quy tắc |
 | Phách | Mã gộp cảnh, thống kê độ phủ, kiểm thử và hướng dẫn chạy lại |
-| Phúc | Báo cáo, biểu đồ, kế hoạch thu bù và kịch bản demo |
+| Phúc | Báo cáo, biểu đồ, kế hoạch thu bù và hướng dẫn chạy demo |
 | Minh | Ghép thay đổi, xử lý xung đột, notebook tích hợp, kiểm cấu trúc/minh chứng và chạy lại toàn bộ quy trình |
 
-Hồ sơ có trạng thái `completed` cho phần thực nghiệm và tài liệu đã hoàn thiện. Kết quả hiện tại vẫn giữ cơ sở `estimate` và các giới hạn ở trên. Nhóm gửi link và trình bày theo thông báo của Lab Coach; việc hoàn thiện repo không có nghĩa đã gửi bài. [Hồ sơ nộp](submission.json)
+Hồ sơ có trạng thái `completed` cho phần thực nghiệm và tài liệu. Kết quả giữ cơ sở `estimate`. Nhóm gửi link theo thông báo của Lab Coach. [Hồ sơ nộp](submission.json)
