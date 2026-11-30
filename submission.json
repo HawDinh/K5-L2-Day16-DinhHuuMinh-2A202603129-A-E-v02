@@ -4,7 +4,7 @@
   "track": "D",
   "status": "partial",
   "protocol": {
-    "pool": "KITTI Raw 2011_09_26_drive_0048_extract",
+    "pool": "KITTI Raw 2011_09_26_drive_0017_extract",
     "evaluation_unit": "scene",
     "baseline": {
       "name": "Đếm ảnh trước khi gộp",
