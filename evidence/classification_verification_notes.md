@@ -3,61 +3,55 @@
 **Mã nhóm:** 2A202603129 · **Nhóm trưởng:** Đinh Hữu Minh  
 **Thành viên phụ trách:** Tạ Xuân Anh Vũ (Phân loại điều kiện & Kiểm chứng độc lập)  
 **Phối hợp:** Trần Anh Văn (Dữ liệu), Phách (Gộp cảnh), Phúc (Báo cáo tổng hợp)  
-**Ngày cập nhật:** 30/11/2026  
+**Phiên bản dữ liệu:** Dataset mới `2011_09_26_drive_0017` (toàn bộ 480 ảnh, 4 camera)  
+**Ngày cập nhật:** 30/11/2026 (Cập nhật sau khi Văn push dataset mới)  
 
 ---
 
-## 1. Cơ Sở Dữ Liệu & Nguyên Tắc Làm Việc
+## 1. Cơ Sở Dữ Liệu & Thay Đổi Mới
 
-1. **Nguồn dữ liệu:**
-   - Tập 12 ảnh PNG trích xuất từ KITTI Raw chuyến `2011_09_26_drive_0048_extract` (camera màu bên trái `image_02`), dung lượng 10.8 MiB, SHA-256 đã xác minh trong `data_manifest.csv`.
-   - Ba cụm khung ảnh ứng viên gồm: Cụm 1 (khung `0000000000`–`0000000003`), Cụm 2 (`0000000012`–`0000000015`), Cụm 3 (`0000000024`–`0000000027`).
-   - Tệp dữ liệu kiểm chứng trực tiếp: `c:\Users\ADMIN\Downloads\KITTI_Day16_D_12_images` và `c:\Users\ADMIN\Downloads\2011_09_26_drive_0048_extract`.
+1. **Nguồn dữ liệu cập nhật:**
+   - Bộ dữ liệu mở rộng gồm **toàn bộ 480 ảnh PNG** từ chuyến `2011_09_26_drive_0017_extract` (kích thước mỗi ảnh 1392 × 512, tổng dung lượng 353.09 MiB), đã được giải mã và kiểm tra SHA-256 đầy đủ trong `data_manifest.csv`.
+   - Phân bố 4 camera gồm:
+     - `image_00`: Thang xám, camera trái (120 khung: `0000000000` đến `0000000119`).
+     - `image_01`: Thang xám, camera phải (120 khung: `0000000000` đến `0000000119`).
+     - `image_02`: Màu, camera trái (120 khung: `0000000000` đến `0000000119`).
+     - `image_03`: Màu, camera phải (120 khung: `0000000000` đến `0000000119`).
+   - Tệp dữ liệu kiểm chứng trực tiếp: `c:\Users\ADMIN\Downloads\KITTI_Day16_D_0017_ALL_480_images`.
 
-2. **Chỉ đạo trọng tâm của Nhóm trưởng:**
-   - *Vũ và Phách đọc DATA_SOURCE.md, thống nhất định nghĩa cảnh rồi làm song song phần phân loại điều kiện và kiểm ảnh gần trùng.*
-   - ***Chưa mặc định ba cụm ảnh là ba cảnh.*** Phải dựa trên bằng chứng dữ liệu thực tế và tiêu chuẩn định lượng.
-   - *Không tự sửa mã ảnh hoặc mã cảnh dùng chung; không tạo số liệu giả.*
-
----
-
-## 2. Tiêu Chí Phân Loại Điều Kiện (Coverage Axes & Criteria)
-
-Nhóm thống nhất sử dụng 2 trục điều kiện chuẩn hóa: **Thời điểm (`thoi_diem`) × Thời tiết (`thoi_tiet`)**.
-
-### 2.1. Quy chuẩn phân loại từng trục
-
-* **Trục 1: Thời điểm (`thoi_diem`)**
-  - `ngay` (Ban ngày): Căn cứ timestamp của camera và cảm biến OXTS nằm trong khung giờ 06:00:00 – 18:00:00 UTC/giờ địa phương, ánh sáng tự nhiên đầy đủ.
-  - `dem` (Ban đêm): Căn cứ timestamp nằm trong khung giờ 18:00:00 – 06:00:00 hôm sau, điều kiện chiếu sáng phụ thuộc đèn đường hoặc đèn pha xe.
-  - `unknown`: Khi thiếu tệp timestamp hoặc mốc thời gian không thể giải mã.
-
-* **Trục 2: Thời tiết (`thoi_tiet`)**
-  - `nang` (Nắng / Khô ráo / Quang mây): Bầu trời sáng, có bóng đổ sắc nét trên mặt đường, bề mặt lòng đường khô ráo, không có vệt giọt nước trên kính/ống kính, tầm nhìn xa rõ nét.
-  - `ram` (Âm u / Nhiều mây): Bầu trời nhiều mây, ánh sáng khuếch tán không tạo bóng sắc, mặt đường khô, không mưa.
-  - `mua` (Mưa / Ướt): Bề mặt đường có nước phản xạ bóng nước, hoặc quan sát thấy gạt mưa hoạt động/hạt mưa bám trên kính.
-  - `suong` (Sương mù): Tầm nhìn xa bị hạn chế nghiêm trọng do tán xạ hơi sương, tương phản ảnh giảm mạnh.
-  - `unknown`: Khi không đủ thông tin hoặc chất lượng ảnh bị hỏng không thể kết luận.
-
-### 2.2. Kết quả phân loại 12 ảnh thực tế
-
-Dựa trên dữ liệu kiểm tra từ `image_02/timestamps.txt` và dữ liệu ảnh trực tiếp:
-- **Timestamp:** Tất cả 12 khung ảnh được chụp từ `2011-09-26 14:14:10.395` đến `2011-09-26 14:14:13.186`. Khung giờ 14:14 là ban ngày $\rightarrow$ `thoi_diem = ngay`.
-- **Thị giác & Môi trường:** Bầu trời quang đãng, bóng nắng xe và cây cối in rõ nét trên mặt đường, mặt đường khô ráo hoàn toàn, không có nước mưa, không có sương mù $\rightarrow$ `thoi_tiet = nang`.
-- **Kết luận ô điều kiện:** Toàn bộ 12 ảnh thuộc ô `cell_id = ngay_nang`.
-- **Nguyên tắc không đoán mò:** Vì chuyến `0048` diễn ra liên tục trong ~2.8 giây buổi chiều nắng, không có bất kỳ ảnh nào được gán nhãn tùy tiện sang các điều kiện khác (như `dem_mua`, `ngay_ram`).
+2. **Đặc điểm vận hành xe đặc biệt của chuyến 0017:**
+   - Dựa trên phân tích tệp `oxts/data`: Toàn bộ 120 mốc thời gian ghi nhận vận tốc tiến của xe $v_f \approx 0.00$ m/s (chỉ dao động nhiễu cảm biến $-0.008$ đến $+0.009$ m/s, vận tốc thực tế $0.00$ km/h).
+   - Tọa độ GPS cố định tại vĩ độ `49.025528`, kinh độ `8.448562`.
+   - **Hiện tượng thực tế:** Xe hoàn toàn đứng yên (đỗ xe / dừng đèn đỏ) trong suốt toàn bộ thời gian ghi hình 12.33 giây!
 
 ---
 
-## 3. Thiết Lập Quota & Phân Tích Lỗ Hổng Độ Phủ
+## 2. Tiêu Chí Phân Loại Điều Kiện (Coverage Axes)
+
+Nhóm duy trì 2 trục điều kiện chuẩn hóa: **Thời điểm (`thoi_diem`) × Thời tiết (`thoi_tiet`)**.
+
+### 2.1. Căn cứ bằng chứng từ dữ liệu
+
+- **Thời điểm (`thoi_diem`):**
+  - Mốc thời gian bắt đầu: `2011-09-26 13:13:07.961`.
+  - Mốc thời gian kết thúc: `2011-09-26 13:13:20.291`.
+  - Khung giờ 13:13 trưa là ban ngày $\rightarrow$ Phân loại chuẩn xác: `thoi_diem = ngay`.
+- **Thời tiết (`thoi_tiet`):**
+  - Bầu trời xanh quang đãng, kênh màu RGB bầu trời đạt mức trung bình cao `[124, 178, 211]`.
+  - Ánh sáng mặt trời chiếu trực tiếp, bóng đổ các phương tiện và cây cối rõ nét trên mặt đường.
+  - Bề mặt đường khô ráo hoàn toàn (RGB trung bình mặt đường `[138, 135, 129]`), không có đọng nước, không có sương mù $\rightarrow$ Phân loại chuẩn xác: `thoi_tiet = nang`.
+- **Kết luận:** Toàn bộ **480 ảnh** đều thuộc ô điều kiện duy nhất: **`cell_id = ngay_nang`**.
+- **Tính trung thực khoa học:** Không suy diễn hay gán nhãn tùy tiện sang các điều kiện khác khi thiếu bằng chứng.
+
+---
+
+## 3. Quota & Lỗ Hổng Độ Phủ Thực Tế (Coverage Gaps)
 
 ### 3.1. Bảng chỉ tiêu độ phủ (`evidence/quota.csv`)
 
-Thiết lập không gian 8 ô điều kiện hoạt động tiêu chuẩn (Operational Design Domain - ODD):
-
-| `cell_id` | `target` (Cảnh mục tiêu) | Số ảnh hiện có | Số cảnh hiện có (sau gộp) | Lỗ hổng độ phủ (Thiếu) |
+| `cell_id` | `target` (Cảnh mục tiêu) | Số ảnh hiện có | Số cảnh thực tế (sau gộp) | Lỗ hổng độ phủ (Thiếu) |
 | :--- | :---: | :---: | :---: | :---: |
-| `ngay_nang` | 2 | 12 | 1 đến 3 (chờ Phách chốt) | **Đạt chỉ tiêu** (dư ảnh lặp) |
+| `ngay_nang` | 2 | 480 | **1 cảnh** (hoặc 1~2 cụm) | **Đạt chỉ tiêu ảnh nhưng thiếu độ đa dạng cảnh** |
 | `ngay_ram` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `ngay_mua` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `ngay_suong` | 1 | 0 | 0 | **Thiếu 1 cảnh** |
@@ -65,56 +59,62 @@ Thiết lập không gian 8 ô điều kiện hoạt động tiêu chuẩn (Oper
 | `dem_ram` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `dem_mua` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `dem_suong` | 1 | 0 | 0 | **Thiếu 1 cảnh** |
-| **Tổng cộng** | **14** | **12** | **1 ~ 3** | **Thiếu 11 ~ 13 cảnh** |
+| **Tổng cộng** | **14** | **480** | **1** | **Thiếu 13 cảnh** |
 
-### 3.2. Đánh giá lỗ hổng độ phủ (Coverage Gaps)
+### 3.2. Đánh giá hiện tượng "Ảo tưởng độ phủ do ảnh gần trùng"
 
-1. **Ảo tưởng độ phủ trước khi gộp ảnh:** Nếu chỉ đếm theo số lượng ảnh (`baseline: 12 ảnh`), người phát triển có thể lầm tưởng rằng dữ liệu đã khá dồi dào.
-2. **Thực tế lỗ hổng sau khi gộp cảnh:** 
-   - 12 ảnh này chỉ tập trung vào duy nhất **1 ô điều kiện** (`ngay_nang`).
-   - Trong ô `ngay_nang`, 12 ảnh chỉ thuộc về 1 chuyến đi kéo dài 2.79 giây, biểu diễn tối đa từ 1 đến 3 cảnh phụ.
-   - Toàn bộ 7 ô điều kiện còn lại (ban đêm, trời mưa, sương mù, trời âm u) có độ phủ bằng **0%**.
-3. **Kế hoạch thu bù (Collection Plan):**
-   - Đề xuất bổ sung dữ liệu từ các chuyến thu khác của KITTI Raw hoặc bộ dữ liệu ngoài có giấy phép phù hợp cho các ô còn thiếu (ví dụ các tập ban đêm / thời tiết xấu của nuScenes hoặc KAIST Day/Night).
-
----
-
-## 4. Thống Nhất Định Nghĩa Cảnh & Tiêu Chuẩn Gộp Với Phách
-
-Để thực hiện đúng yêu cầu của nhóm trưởng: *"Chưa mặc định ba cụm ảnh là ba cảnh"*, Vũ đề xuất khung tiêu chuẩn định lượng 3 tầng để Phách áp dụng gộp cảnh:
-
-| Tiêu chí | Ngưỡng xác định Ảnh gần trùng (Cùng Cảnh) | Ngưỡng xác định Cảnh mới / Khác Cảnh |
-| :--- | :--- | :--- |
-| **1. Khoảng cách thời gian ($\Delta t$)** | $\Delta t \le 0.50$ giây | $\Delta t > 0.50$ giây |
-| **2. Độ dịch chuyển vị trí ($\Delta s$)** | $\Delta s \le 2.0$ mét (tính từ vận tốc $v_f \approx 7.25$ m/s) | $\Delta s > 5.0$ mét |
-| **3. Độ tương quan ảnh ($\rho$ / MAE)** | Tương quan $\rho \ge 0.80$, $\text{MAE} \le 30.0$ | Tương quan $\rho < 0.70$, $\text{MAE} > 40.0$ |
+1. **Trước khi gộp (Baseline: Đếm theo ảnh):**
+   - Bộ dữ liệu có tới **480 ảnh**, tạo cảm giác kho dữ liệu đã rất phong phú và đủ lớn cho huấn luyện/kiểm thử.
+2. **Sau khi gộp (Proposed: Đếm theo cảnh thực tế):**
+   - Vì xe dừng yên tại một vị trí suốt 12.33 giây, 4 camera chỉ ghi nhận một góc nhìn tĩnh không đổi.
+   - Toàn bộ 480 ảnh thực chất chỉ đại diện cho **1 cảnh duy nhất** (`scene_01`).
+   - Đếm theo cảnh cho thấy độ phủ thực sự bị thu hẹp đột ngột từ 480 ảnh xuống 1 cảnh.
+3. **Phát hiện lỗ hổng nghiêm trọng:**
+   - 7 trên tổng số 8 ô điều kiện (87.5% không gian ODD) hoàn toàn không có dữ liệu (độ phủ 0%).
+   - Tập dữ liệu bị thiên lệch cực độ (extreme bias) vào duy nhất điều kiện ban ngày nắng tại một địa điểm dừng đỗ.
+4. **Kế hoạch thu bù:** Cần bổ sung các chuyến xe vận hành ban đêm (`dem_nang`, `dem_mua`), thời tiết âm u/mưa (`ngay_ram`, `ngay_mua`) và bối cảnh đường trường/nông thôn từ các bộ dữ liệu khác.
 
 ---
 
-## 5. Kết Quả Kiểm Độc Lập Các Cặp Ảnh Thực Tế
+## 4. Xử Lý Đa Camera & Thống Nhất Định Nghĩa Cảnh Với Phách
 
-Vũ đã trực tiếp chạy kiểm chứng định lượng trên 12 ảnh thực tế từ `image_02/data`:
+Đối với bộ dữ liệu 4 camera của chuyến 0017, Vũ đề xuất nguyên tắc gộp cảnh đa chiều:
 
-| STT | Cặp ảnh kiểm chứng | $\Delta t$ (s) | $\Delta s$ (m) | MAE | Tương quan $\rho$ | Đánh giá độc lập | Lý do kỹ thuật |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | **(00, 01)** *(Cụm 1 kế tiếp)* | 0.103s | ~0.75m | 21.24 | 0.8779 | **ĐỒNG Ý GỘP** | Xe di chuyển rất ngắn (<1m), góc nhìn và các phương tiện trước mặt hầu như giữ nguyên. Cặp ảnh gần trùng rõ rệt (`grouped=true, near_duplicate=true`). |
-| 2 | **(00, 03)** *(Đầu - cuối Cụm 1)* | 0.310s | ~2.25m | 30.02 | 0.8021 | **ĐỒNG Ý GỘP** | Xe tiến 2.25m, tương quan vẫn $\ge 0.80$, cùng một không gian quan sát cục bộ. |
-| 3 | **(12, 13)** *(Cụm 2 kế tiếp)* | 0.103s | ~0.75m | 23.66 | 0.8366 | **ĐỒNG Ý GỘP** | Cùng cụm 2, ảnh gần trùng hợp lệ. |
-| 4 | **(24, 25)** *(Cụm 3 kế tiếp)* | 0.104s | ~0.75m | 20.14 | 0.8822 | **ĐỒNG Ý GỘP** | Cùng cụm 3, ảnh gần trùng hợp lệ. |
-| 5 | **(03, 12)** *(Giữa Cụm 1 & Cụm 2)* | 0.931s | ~6.75m | 41.18 | 0.6824 | **KHÔNG ĐỒNG Ý GỘP** *(Cảnh báo gộp sai)* | Khoảng cách 9 khung hình, xe tiến xa gần 7m. MAE vọt lên $41.18$, tương quan sụt giảm còn $0.68$. Các xe bên cạnh và lề đường thay đổi góc nhìn đáng kể. **Nếu Phách gộp cặp này thì là ca gộp sai** (`grouped=true, near_duplicate=false`). |
-| 6 | **(15, 24)** *(Giữa Cụm 2 & Cụm 3)* | 0.931s | ~6.75m | 46.80 | 0.5658 | **KHÔNG ĐỒNG Ý GỘP** *(Cảnh báo gộp sai)* | Tương tự, độ dịch chuyển $>6.7$m, tương quan chỉ $0.57$. Đây là cảnh/vị trí quan sát tách biệt. |
-| 7 | **(00, 27)** *(Đầu đến cuối 12 ảnh)* | 2.792s | ~20.2m | 50.79 | 0.5471 | **KHÔNG ĐỒNG Ý GỘP** | Toàn bộ hành trình dịch chuyển hơn 20m. Nếu coi cả 12 ảnh là 1 cảnh duy nhất chỉ vì cùng chuyến `0048` sẽ là gộp quá mức (over-grouping), làm mất chi tiết độ phủ. |
+1. **Trục thời gian (Temporal redundancy):**
+   - Xe đứng yên $\rightarrow$ Tất cả 120 khung hình liên tiếp của cùng 1 camera có sai số điểm ảnh cực nhỏ ($\text{MAE} = 5.07$ giữa khung 0 và 1, $\text{MAE} = 6.91$ giữa khung 0 và 119). Hệ số tương quan $\rho > 0.91$.
+   - Toàn bộ 120 khung cùng camera phải được gộp thành ảnh gần trùng trong cùng một cảnh.
+2. **Trục hình thái cảm biến (Color vs Grayscale):**
+   - Cặp `image_00` (xám trái) và `image_02` (màu trái) tại cùng thời điểm $t$: Cùng vị trí quang học, chỉ khác kênh màu $\rightarrow$ Cùng biểu diễn 1 cảnh.
+3. **Trục thị sai khoảng cách (Stereo Left vs Right):**
+   - Cặp `image_02` (màu trái) và `image_03` (màu phải) cách nhau khoảng cách trục stereo $0.54$m.
+   - Góc nhìn có độ lệch thị sai nhẹ nhưng cùng một thời điểm và bối cảnh $\rightarrow$ Gộp thành cùng 1 cảnh tổng thể của chuyến xe.
 
 ---
 
-## 6. Trạng Thái observations.csv & Kế Hoạch Chuyển Giao
+## 5. Kết Quả Kiểm Chứng Độc Lập Các Cặp Ảnh Thực Tế
 
-### 6.1. Nguyên tắc điền hiện tại trong `evidence/observations.csv`
-- Cột `sample_id`: 12 mã mẫu đồng bộ tuyệt đối với `data_manifest.csv`.
-- Cột `cell_id`: Điền chính xác `ngay_nang` dựa trên bằng chứng dữ liệu.
-- Cột `scene_id`: Hiện tại để **`unknown`** (tuân thủ nguyên tắc trung thực khoa học, không đoán mò khi Phách chưa bàn giao mã cảnh chính thức).
+Phân tích định lượng trực tiếp từ 480 ảnh của chuyến `0017`:
 
-### 6.2. Kế hoạch hành động tiếp theo
-1. **Gửi tiêu chí này cho Phách:** Phách xem xét ngưỡng $\Delta s \le 2$m, $\Delta t \le 0.5$s để quyết định số cảnh thực tế (khuyến nghị phân thành 3 cảnh cục bộ: `scene_01` cho khung 0–3, `scene_02` cho khung 12–15, `scene_03` cho khung 24–27).
-2. **Cập nhật tự động ngay khi Phách chốt:** Khi Phách xuất bản `evidence/pairs.csv`, Vũ sẽ chỉ cần chạy script 1 dòng để thay thế `unknown` bằng mã cảnh tương ứng.
-3. **Bàn giao cho Phúc & Minh:** Chuyển bảng chỉ tiêu và kết quả đối chứng để Phúc viết báo cáo và Minh tích hợp vào `submission.json`.
+| STT | Cặp ảnh kiểm chứng | Loại quan hệ | MAE | Tương quan $\rho$ | Kết quả kiểm độc lập | Nhận xét kỹ thuật |
+| :---: | :--- | :--- | :---: | :---: | :---: | :--- |
+| 1 | `image_02-000` vs `image_02-001` | Cùng camera, liên tiếp ($\Delta t=0.103$s) | 5.07 | 0.9519 | **ĐỒNG Ý GỘP** | Xe đứng yên, bối cảnh giống hệt nhau $\rightarrow$ Cặp ảnh gần trùng rõ rệt (`near_duplicate=true`). |
+| 2 | `image_02-000` vs `image_02-010` | Cùng camera, cách 10 khung ($\Delta t=1.03$s) | 10.66 | 0.8707 | **ĐỒNG Ý GỘP** | Xe vẫn đứng yên, biến thiên rất nhỏ $\rightarrow$ `near_duplicate=true`. |
+| 3 | `image_02-000` vs `image_02-050` | Cùng camera, cách 50 khung ($\Delta t=5.14$s) | 8.16 | 0.8873 | **ĐỒNG Ý GỘP** | Xe tiếp tục đứng yên, không có đối tượng động lớn di chuyển qua. |
+| 4 | `image_02-000` vs `image_02-119` | Cùng camera, đầu vs cuối ($\Delta t=12.33$s) | 6.91 | 0.9157 | **ĐỒNG Ý GỘP** | Toàn bộ 12 giây xe không di chuyển, tương quan $>0.91$ $\rightarrow$ Cùng 1 cảnh tĩnh (`near_duplicate=true`). |
+| 5 | `image_00-000` vs `image_02-000` | Khác camera (Xám trái vs Màu trái) | 39.15 | 0.6865 | **ĐỒNG Ý GỘP** | Cùng vị trí và thời điểm, sai lệch MAE do định dạng thang xám vs màu. Về mặt cảnh là trùng khớp. |
+| 6 | `image_02-000` vs `image_03-000` | Stereo (Màu trái vs Màu phải) | 31.08 | 0.6519 | **ĐỒNG Ý GỘP** | Hai mắt camera cách nhau 54cm, cùng quan sát bối cảnh xe đang đỗ. |
+| 7 | `image_00-000` vs `image_03-119` | Khác camera & thời gian (Đầu xám trái vs Cuối màu phải) | 37.82 | 0.6120 | **ĐỒNG Ý GỘP** | Giới hạn bao quát toàn bộ 480 ảnh của chuyến 0017 vẫn là 1 cảnh duy nhất. |
+
+### Phân tích bất đồng tiềm năng với Phách:
+Nếu thuật toán của Phách đặt quy tắc cứng ngắt cụm khi thời gian $\Delta t > 0.5$s (như trong mô tả thuật toán ban đầu), thuật toán sẽ chia 120 khung này thành nhiều cụm thời gian nhỏ mặc dù xe **hoàn toàn đứng yên**! Vũ ghi nhận đây là điểm thảo luận kỹ thuật quan trọng để Phách bổ sung điều kiện kiểm tra vận tốc OXTS ($v_f < 0.1$ m/s thì không ngắt cảnh dù thời gian trôi qua).
+
+---
+
+## 6. Trạng Thái observations.csv & Chuyển Giao
+
+1. **Tệp `evidence/observations.csv`:** Đã cập nhật đủ **480 dòng** tương ứng với 480 mẫu trong `data_manifest.csv`. Cột `cell_id` được ghi nhận là `ngay_nang`. Cột `scene_id` tiếp tục giữ `unknown` theo đúng nguyên tắc chờ Phách bàn giao mã cảnh thống nhất.
+2. **Bàn giao số liệu:**
+   - Số ảnh ban đầu: 480 ảnh.
+   - Số cảnh sau gộp: 1 cảnh (nếu gộp trọn chuyến đứng yên) hoặc số cụm theo Phách chốt.
+   - Bảng quota: 8 ô, thiếu 7 ô.
+   - Chuyển toàn bộ số liệu trên cho Phúc viết báo cáo và Minh kiểm tra tích hợp bài nộp.
