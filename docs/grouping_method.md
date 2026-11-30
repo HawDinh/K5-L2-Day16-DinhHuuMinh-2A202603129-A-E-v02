@@ -1,6 +1,6 @@
 # Phách · Gộp cảnh và kiểm ảnh gần trùng trên KITTI 0017
 
-Quy tắc dưới đây đã chạy thử trên ZIP gốc. Cần Vũ và Phách xác nhận trước khi dùng làm cấu hình chính thức. Giữ `scene_id=unknown` trong bảng quan sát của Vũ. [Cấu hình lần chạy](../submission.json)
+Quy tắc dưới đây đã chạy trên ZIP gốc và được Vũ ghi nhận ngày 30/11/2026. Bảng quan sát giữ `scene_id=unknown`, nên kết quả độ phủ dùng cụm ước lượng. [Cấu hình lần chạy](../submission.json) · [Biên bản xác nhận](../evidence/classification_verification_notes.md#ban-giao)
 
 ## Quy tắc
 
@@ -23,4 +23,4 @@ Codex xem bảng 20 khung ảnh gồm bốn camera tại các mốc **0, 30, 60,
 - Ô `ngay_nang`: quota **2**, baseline **480 ảnh**, **0 cảnh xác minh**, **1 cụm ước lượng**, gap từ **0** theo đếm ảnh thành **1 ước lượng** sau gộp. Bảy ô trống thiếu thêm **12 lượt cảnh theo ô**. Tổng gap sau gộp là **13 theo ước lượng**. [Bảng độ phủ](../outputs/coverage.csv)
 - Đối chiếu 8 cặp trong bảng Vũ và cả 8 có cùng mã cụm ước lượng. Trong 4 cặp cùng camera được Vũ đánh dấu gần trùng, pHash chọn **1/4**. Ba cặp `image_02` **0/10, 0/50, 0/119** đều có Hamming **14**. Chênh lệch này cho thấy pHash ngưỡng 5 bỏ qua một số cặp Vũ nhận là gần trùng ngay trong cùng một cảnh. [Khoảng cách từng cặp](../outputs/pair_metrics.csv) · [Tổng hợp kiểm cặp](../outputs/review_summary.json)
 
-Bốn cặp đa camera có nhận xét gộp theo bối cảnh trong ghi chú Vũ. Giữ bản nguồn và để trống nhãn gần trùng của bốn cặp này trong bảng đối chiếu, chờ Vũ kiểm riêng độ giống ảnh. Ví dụ khung `image_00` **0** và `image_03` **119** cùng bối cảnh ngã tư, tiền cảnh khác do xe đi ngang và góc máy khác. Cả 8 cặp hiện đều thuộc cùng một cụm, nên tập kiểm chưa có cặp khác cảnh để đánh giá lỗi gộp qua ranh giới cảnh. Từ **114.960 cặp có thể có**, lần này xuất đầy đủ quyết định và khoảng cách cho **8 cặp có bằng chứng kiểm**. Quyết định cùng nhóm của một cặp bất kỳ có thể tra bằng mã nhóm của hai ảnh. [Nhãn nguồn](../evidence/pair_review_vu.csv) · [Minh chứng đầu ra](../evidence/pairs.csv)
+Vũ đã gán nhãn trực quan cho cả bốn cặp đa camera, gồm một cặp gần trùng và ba cặp khác biệt thị giác. Ví dụ khung `image_00` **0** và `image_03` **119** cùng bối cảnh ngã tư, tiền cảnh khác do xe đi ngang và góc máy khác. Cả 8 cặp hiện đều thuộc cùng một cụm, nên tập kiểm chưa có cặp khác cảnh để đánh giá lỗi gộp qua ranh giới cảnh. Từ **114.960 cặp có thể có**, lần này xuất quyết định và khoảng cách cho **8 cặp có bằng chứng kiểm**. Quyết định cùng nhóm của một cặp bất kỳ có thể tra bằng mã nhóm của hai ảnh. [Nhãn nguồn](../evidence/pair_review_vu.csv) · [Minh chứng đầu ra](../evidence/pairs.csv)

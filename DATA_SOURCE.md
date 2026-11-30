@@ -20,6 +20,8 @@ group_id là **2011_09_26_drive_0017**, lấy từ mã chuyến trong gói. Cả
 
 Loại bối cảnh chuyến là City theo [bảng phân loại chuyến trong báo cáo TU Wien](https://www.cg.tuwien.ac.at/research/publications/2025/kozonits_marcel-2025-baa/kozonits_marcel-2025-baa-.pdf). Residential và Road còn thiếu nếu vẫn là ô mục tiêu của bài. Điều kiện ánh sáng, thời tiết và scene_id cần được nhóm kiểm chứng trên bộ hiện tại.
 
+<a id="quyen-su-dung"></a>
+
 ## Quyền sử dụng
 
 KITTI công bố **CC BY-NC-SA 3.0**. Manifest ghi allowed cho mục đích lab phi thương mại và vai trò pool. Ghi công The KITTI Vision Benchmark Suite và Andreas Geiger, Philip Lenz, Christoph Stiller, Raquel Urtasun. Ngày kiểm quyền là 2026-11-30, người kiểm là Codex. transformations=none vì giữ nguyên byte ảnh phát hành. share_allowed=no ghi quy định của nhóm về ảnh gốc trong bàn giao repo. ZIP và ảnh được cất ngoài GitHub. [Giấy phép KITTI](https://www.cvlibs.net/datasets/kitti/) · [Bài báo nguồn](https://www.cvlibs.net/publications/Geiger2013IJRR.pdf)
@@ -42,6 +44,4 @@ Gói bàn giao nội bộ gồm toàn bộ 480 PNG, metadata TXT, data_manifest.
 
 ## Tích hợp với phần của nhóm
 
-Phạm vi hiện tại thay bộ chọn 12 ảnh. Vũ và Phách cần phân loại điều kiện, xác định cảnh và kiểm gần trùng trên bộ 480 ảnh bốn camera. Cần thống nhất cách ghép các góc nhìn cùng thời điểm trước khi báo số cảnh. Phúc dùng kết quả kiểm lại cho báo cáo, Minh tích hợp và kiểm các liên kết sample_id.
-
-Các tệp trong evidence/ hiện còn kết quả của bộ 0048. Những kết quả đó cần được người phụ trách cập nhật bằng kiểm chứng trên 0017. submission.json đã cập nhật tên pool đầy đủ và giữ trạng thái partial cho đến khi nhóm hoàn tất phần kiểm chứng.
+Phạm vi hiện tại là 480 ảnh từ bốn camera của chuyến `0017`. Vũ đã phân loại điều kiện, kiểm tám cặp và ghi xác nhận quy tắc gộp. Phách xuất 120 nhóm thời điểm và một cụm cảnh ước lượng. Run hiện có 0 cảnh xác minh. [Báo cáo tổng hợp](README.md) · [Biên bản bàn giao](evidence/classification_verification_notes.md#ban-giao)

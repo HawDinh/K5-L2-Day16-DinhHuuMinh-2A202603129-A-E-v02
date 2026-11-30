@@ -77,7 +77,7 @@ Nhóm duy trì 2 trục điều kiện chuẩn hóa: **Thời điểm (`thoi_die
 
 ## 4. Xử Lý Đa Camera & Thống Nhất Định Nghĩa Cảnh Với Phách
 
-Phách đã chạy thử trên `0017` theo [quy tắc và kết quả bàn giao](../docs/grouping_method.md). Cấu hình dùng `image_02` làm mốc ghép 10 ms, và giữ đoạn xe đứng yên qua 0,5 giây nếu OXTS cùng lượt xem bối cảnh đáp ứng tiêu chí. Quy tắc thử nghiệm đang chờ Vũ xác nhận. Các nhận xét ước tính số cảnh trong mục 3 là giả thuyết của lượt phân loại. [Kết quả gộp và gap thực nghiệm](../outputs/coverage.csv)
+Phách đã chạy trên `0017` theo [quy tắc và kết quả bàn giao](../docs/grouping_method.md). Cấu hình dùng `image_02` làm mốc ghép 10 ms, và giữ đoạn xe đứng yên qua 0,5 giây nếu OXTS cùng lượt xem bối cảnh đáp ứng tiêu chí. Vũ đã ghi xác nhận ở [mục 6](#ban-giao). [Kết quả gộp và gap thực nghiệm](../outputs/coverage.csv)
 
 Đối với bộ dữ liệu 4 camera của chuyến 0017, Vũ đề xuất nguyên tắc gộp cảnh đa chiều:
 
@@ -117,6 +117,8 @@ Phân tích định lượng trực tiếp từ 480 ảnh của chuyến `0017` 
 
 ---
 
+<a id="ban-giao"></a>
+
 ## 6. Trạng Thái observations.csv & Biên Bản Bàn Giao
 
 1. **Xác nhận cấu hình & Biên bản nghiệm thu:**
@@ -130,7 +132,7 @@ Phân tích định lượng trực tiếp từ 480 ảnh của chuyến `0017` 
    - [`evidence/pairs.csv`](pairs.csv): Xuất bản tự động từ `src/coverage.py`, gồm 5 cặp `true` và 3 cặp `false`.
 3. **Bàn giao số liệu cho Nhóm trưởng Minh & Phúc viết báo cáo:**
    - **Đếm trước gộp (Baseline):** 480 ảnh / ô `ngay_nang`.
-   - **Đếm sau gộp (Proposed):** 1 cụm ước lượng (`estimate:kitti-raw-2011_09_26_drive_0017-extract-image_00-0000000000`).
+   - **Đếm sau gộp (Proposed):** 1 cụm ước lượng (`estimate:kitti-raw-2011_09_26_drive_0017-extract-image_02-0000000000`).
    - **Lỗ hổng độ phủ (Gaps):**
      - Ô `ngay_nang`: Thiếu 1 cảnh theo chỉ tiêu quota (target = 2, sau gộp = 1 $\rightarrow$ gap = 1).
      - 7 ô còn lại: Thiếu toàn bộ 12 cảnh theo chỉ tiêu.

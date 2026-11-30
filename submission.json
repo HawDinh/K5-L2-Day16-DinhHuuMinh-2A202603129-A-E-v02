@@ -30,6 +30,6 @@
       "thoi_diem",
       "thoi_tiet"
     ],
-    "grouping_rule": "Cấu hình thử nghiệm chờ Vũ và Phách xác nhận. Ghép một-một theo timestamp gần nhất trong 10 ms quanh image_02. Giữ đoạn đứng yên dù quá 0,5 s khi tốc độ ngang OXTS dưới 0,1 m/s, dữ liệu OXTS liên tục trong 50 ms và bối cảnh ổn định qua kiểm ảnh. Đoạn di chuyển có ngưỡng 0,5 s và 2 m từ mốc đầu. Ưu tiên mã cảnh xác minh và ghi estimate cho cụm suy ra."
+    "grouping_rule": "Vũ xác nhận cấu hình ngày 30/11/2026. Ghép một-một theo timestamp gần nhất trong 10 ms quanh image_02. Giữ đoạn đứng yên dù quá 0,5 s khi tốc độ ngang OXTS dưới 0,1 m/s, dữ liệu OXTS liên tục trong 50 ms và bối cảnh ổn định qua kiểm ảnh. Đoạn di chuyển có ngưỡng 0,5 s và 2 m từ mốc đầu. Ưu tiên mã cảnh xác minh và ghi estimate cho cụm suy ra."
   }
 }
