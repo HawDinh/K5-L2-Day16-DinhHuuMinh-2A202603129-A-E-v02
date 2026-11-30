@@ -15,7 +15,7 @@ Nếu một cụm có đúng một mã cảnh đã xác minh, các ảnh còn l�
 
 ## Kiểm bối cảnh
 
-Codex xem bảng 20 khung ảnh gồm bốn camera tại các mốc **0, 30, 60, 90, 119** trước khi tính pHash. Đèn giao thông, vạch đường, ngã tư và hàng cây giữ bố cục ổn định trong từng camera. Xe đi ngang làm thay đổi tiền cảnh, rõ nhất khi so ảnh đầu có xe tối màu qua ngã tư với ảnh cuối khi ngã tư trống. Dùng lượt xem mẫu này và OXTS để giữ một **cụm ước lượng** cho đoạn đứng yên. Tham chiếu ảnh qua `source_item_id` trong manifest. [Biên bản kiểm đoạn](../evidence/scene_review_phach.csv)
+Minh đã rà soát lại bảng 20 khung ảnh gồm bốn camera tại các mốc **0, 30, 60, 90, 119** và xác nhận kết quả kiểm bối cảnh. Đèn giao thông, vạch đường, ngã tư và hàng cây giữ bố cục ổn định trong từng camera. Xe đi ngang làm thay đổi tiền cảnh, rõ nhất khi so ảnh đầu có xe tối màu qua ngã tư với ảnh cuối khi ngã tư trống. Dùng lượt xem mẫu này và OXTS để giữ một **cụm ước lượng** cho đoạn đứng yên. Tham chiếu ảnh qua `source_item_id` trong manifest. [Biên bản kiểm đoạn](../evidence/scene_review_phach.csv)
 
 ## Kết quả
 

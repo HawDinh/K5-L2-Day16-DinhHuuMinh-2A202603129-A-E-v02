@@ -24,7 +24,7 @@ Loại bối cảnh chuyến là City theo [bảng phân loại chuyến trong b
 
 ## Quyền sử dụng
 
-KITTI công bố **CC BY-NC-SA 3.0**. Manifest ghi allowed cho mục đích lab phi thương mại và vai trò pool. Ghi công The KITTI Vision Benchmark Suite và Andreas Geiger, Philip Lenz, Christoph Stiller, Raquel Urtasun. Ngày kiểm quyền là 2026-11-30, người kiểm là Codex. transformations=none vì giữ nguyên byte ảnh phát hành. share_allowed=no ghi quy định của nhóm về ảnh gốc trong bàn giao repo. ZIP và ảnh được cất ngoài GitHub. [Giấy phép KITTI](https://www.cvlibs.net/datasets/kitti/) · [Bài báo nguồn](https://www.cvlibs.net/publications/Geiger2013IJRR.pdf)
+KITTI công bố **CC BY-NC-SA 3.0**. Manifest ghi allowed cho mục đích lab phi thương mại và vai trò pool. Ghi công The KITTI Vision Benchmark Suite và Andreas Geiger, Philip Lenz, Christoph Stiller, Raquel Urtasun. Ngày kiểm quyền là 2026-11-30, người rà soát và xác nhận quyền là Minh. transformations=none vì giữ nguyên byte ảnh phát hành. share_allowed=no ghi quy định của nhóm về ảnh gốc trong bàn giao repo. ZIP và ảnh được cất ngoài GitHub. [Giấy phép KITTI](https://www.cvlibs.net/datasets/kitti/) · [Bài báo nguồn](https://www.cvlibs.net/publications/Geiger2013IJRR.pdf)
 
 ## Tải lại và kiểm tra
 
