@@ -14,7 +14,7 @@ from zipfile import ZipFile
 import imagehash
 from PIL import Image
 
-from lab_io import OUTPUTS, ROOT, load_inputs, read_csv, write_csv
+from lab_io import OUTPUTS, ROOT, load_inputs, load_pair_reviews, read_csv, write_csv
 from motion import Motion, NS, timestamps_ns
 
 
@@ -119,15 +119,23 @@ def scene_segments(matches, motion, settings, stable_ranges):
     return groups
 
 
-def read_review_pairs(path, frames):
-    pairs = {}
-    columns = ["left_id", "right_id", "grouped", "near_duplicate", "reference"]
-    for row in read_csv(path, columns):
-        left, right = sorted((row["left_id"], row["right_id"]))
-        if left == right or left not in frames or right not in frames or (left, right) in pairs:
-            raise ValueError(f"Invalid or repeated review pair: {left}, {right}")
-        pairs[left, right] = row
-    return pairs
+def reconcile_verified_scenes(groups, verified):
+    scenes_by_cluster = defaultdict(set)
+    for sample, scene in verified.items():
+        if groups[sample]["group_basis"] == "estimate":
+            scenes_by_cluster[groups[sample]["group_id"]].add(scene)
+
+    for sample, group in groups.items():
+        if sample in verified:
+            group.update(group_id=f"verified:{verified[sample]}",
+                         group_basis="verified", reason="verified_scene_id")
+        elif group["group_basis"] == "estimate":
+            scenes = scenes_by_cluster[group["group_id"]]
+            if len(scenes) == 1:
+                scene, = scenes
+                group.update(group_id=f"verified:{scene}", reason="estimated_link_to_verified_scene")
+            elif len(scenes) > 1:
+                group.update(group_id="", group_basis="unassigned", reason="conflicting_verified_scenes")
 
 
 def measure_pairs(pairs, frames, groups, threshold):
@@ -182,12 +190,10 @@ def main():
         if sample not in groups:
             groups[sample] = {"group_id": "", "group_basis": "unassigned", "observation_id": "",
                               "camera_offset_ms": "", "reason": "unmatched_camera"}
-        if sample in verified:
-            groups[sample].update(group_id=f"verified:{verified[sample]}",
-                                  group_basis="verified", reason="verified_scene_id")
+    reconcile_verified_scenes(groups, verified)
 
     # The map above encodes the decision for any pair. Export the actual review set.
-    pairs = read_review_pairs(ROOT / "evidence/pair_review_vu.csv", frames)
+    pairs = load_pair_reviews(samples)
     measures = list(measure_pairs(pairs, frames, groups, settings["phash_threshold"]))
     columns = ["sample_id", "camera", "timestamp", "sha256", "phash", "group_id", "group_basis",
                "observation_id", "camera_offset_ms", "reason"]
@@ -211,7 +217,8 @@ def main():
         },
         "reference_span_s": (ordered_times[-1] - ordered_times[0]) / NS if ordered_times else None,
         "reference_span_max_oxts_speed_mps": full_interval[0] if full_interval is not None else None,
-        "estimated_groups": len({r["group_id"] for r in groups.values() if r["group_basis"] == "estimate"}),
+        "estimated_groups": len({r["group_id"] for r in groups.values()
+                                 if r["group_basis"] == "estimate" and r["group_id"].startswith("estimate:")}),
         "pair_review_rows": len(measures),
     }
     (OUTPUTS / "run.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

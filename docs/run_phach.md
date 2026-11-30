@@ -13,6 +13,6 @@ $kittiZip = 'C:\du-lieu\2011_09_26_drive_0017_extract.zip'
 
 Script gộp đọc checksum trong manifest, timestamp riêng theo camera, OXTS, [cấu hình](../submission.json) và [biên bản kiểm đoạn đứng yên](../evidence/scene_review_phach.csv). Kết quả chạy tất định. Phiên bản thư viện và checksum ZIP được ghi trong [run.json](../outputs/run.json).
 
-Script độ phủ dùng `quota.csv`, `observations.csv` và bản nguồn `evidence/pair_review_vu.csv`. Nó tạo lại `evidence/pairs.csv` từ quyết định thuật toán và nhãn kiểm phù hợp ở lần chạy này. Bốn cặp khác camera giữ tham chiếu để Vũ đối chiếu lại độ giống ảnh.
+Script độ phủ dùng `quota.csv`, `observations.csv` và bảng nguồn `evidence/pair_review_vu.csv`. Khi Vũ kiểm một cặp, điền `near_duplicate=true` hoặc `false`, ghi bằng chứng ở `reference` và đặt `label_basis=visual` trong bảng nguồn. Giữ `label_basis=scene_context` cho ghi chú chỉ xác nhận cùng bối cảnh. Nếu chỉ cập nhật nhãn của cặp có sẵn, chạy lại `src/coverage.py` để xuất `evidence/pairs.csv`. Nếu thêm cặp hoặc cập nhật `scene_id`, chạy cả hai script theo thứ tự trên.
 
 Bàn giao cho Minh và Phúc gồm [phương pháp và phân tích](grouping_method.md), [bảng độ phủ](../outputs/coverage.csv) và [tổng hợp kiểm cặp](../outputs/review_summary.json). Khi Vũ duyệt quy tắc và kiểm bổ sung, ghi người xác nhận, ngày và bằng chứng trong [ghi chú của Vũ](../evidence/classification_verification_notes.md).

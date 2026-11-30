@@ -4,5 +4,6 @@
   "estimated_same_scene": 8,
   "same_camera_with_visual_label": 4,
   "same_camera_phash_agreement": 1,
+  "cross_camera_with_visual_label": 0,
   "cross_camera_pending_strict_visual_relabel": 4
 }

@@ -9,6 +9,8 @@ Quy tắc dưới đây đã chạy thử trên ZIP gốc. Cần Vũ và Phách 
 3. Với đoạn xe di chuyển, tạo cụm ứng viên theo giới hạn **0,5 s** và **2 m** tính từ đầu đoạn dựa trên OXTS. Các đoạn do metadata suy ra cần xem ảnh trước khi cấp mã cảnh. Nếu thiếu OXTS hoặc thiếu kiểm bối cảnh ở đoạn đứng yên, giữ mẫu chưa nhóm. Ưu tiên mã cảnh có bằng chứng trong observations. Cụm suy ra dùng `estimate:<sample_id mốc đầu>`.
 4. Dùng pHash 64 bit với Hamming **≤ 5** để chọn ứng viên kiểm gần trùng. `near_duplicate` là nhãn trực quan về độ giống của hai ảnh. `grouped` lấy từ quyết định cùng cụm. Một cặp cùng cảnh có thể có khác biệt do góc camera hoặc vật thể di chuyển.
 
+Nếu một cụm có đúng một mã cảnh đã xác minh, các ảnh còn lại dùng cùng mã nhóm với trạng thái thuộc cảnh theo ước lượng. Trong một ô có cả hai loại ảnh, cảnh đó được tính một lần. Nếu cụm chứa nhiều mã cảnh đã xác minh khác nhau, giữ các mã riêng và để các ảnh chưa xác minh ở trạng thái chưa nhóm, chờ kiểm lại.
+
 <a id="kiem-boi-canh"></a>
 
 ## Kiểm bối cảnh

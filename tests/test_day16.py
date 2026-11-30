@@ -6,12 +6,70 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import lab_io
-from coverage import compute_coverage
-from grouping import match_cameras, scene_segments
+from coverage import compute_coverage, summarize_review
+from grouping import match_cameras, reconcile_verified_scenes, scene_segments
 from motion import Motion, NS
 
 
 class Day16Tests(unittest.TestCase):
+    def test_partial_verification_counts_shared_scene_once(self):
+        groups = {
+            sample: {"group_id": "estimate:a", "group_basis": "estimate", "sha256": sample}
+            for sample in ("a", "b")
+        }
+        reconcile_verified_scenes(groups, {"a": "s1"})
+        self.assertEqual(groups["a"]["group_id"], groups["b"]["group_id"])
+        self.assertEqual(groups["b"]["group_basis"], "estimate")
+        rows = list(compute_coverage(
+            {"city": 2, "other": 2}, {"city": {"a", "b"}, "other": {"b"}}, groups
+        ))
+        self.assertEqual(
+            [(row["verified"], row["estimated"], row["after"], row["gap"]) for row in rows],
+            [(1, 0, 1, 1), (0, 1, 1, 1)],
+        )
+        self.assertEqual(rows[0]["scene_unknown_images"], 1)
+
+    def test_conflicting_verified_scenes_leave_other_samples_unassigned(self):
+        groups = {
+            sample: {"group_id": "estimate:a", "group_basis": "estimate", "sha256": sample}
+            for sample in ("a", "b", "c")
+        }
+        reconcile_verified_scenes(groups, {"a": "s1", "b": "s2"})
+        self.assertEqual(groups["a"]["group_id"], "verified:s1")
+        self.assertEqual(groups["b"]["group_id"], "verified:s2")
+        self.assertEqual(groups["c"]["group_id"], "")
+        self.assertEqual(groups["c"]["reason"], "conflicting_verified_scenes")
+        row, = compute_coverage({"city": 2}, {"city": set(groups)}, groups)
+        self.assertEqual(row["unassigned"], 1)
+        self.assertIsNone(row["gap"])
+
+    def test_cross_camera_visual_label_takes_effect_after_scene_context_review(self):
+        samples = {
+            "a": {"source_item_id": "drive/image_00/data/000.png"},
+            "b": {"source_item_id": "drive/image_01/data/000.png"},
+        }
+        pair = ("a", "b")
+        metrics = {pair: {"left_id": "a", "right_id": "b", "same_camera": "false", "grouped": "true"}}
+        with tempfile.TemporaryDirectory() as directory, patch.object(lab_io, "ROOT", Path(directory)):
+            path = lab_io.ROOT / "evidence/pair_review_vu.csv"
+            path.parent.mkdir()
+            lab_io.write_csv(path, lab_io.PAIR_COLUMNS, [
+                {"left_id": "a", "right_id": "b", "grouped": "true",
+                 "near_duplicate": "true", "reference": "scene context"}
+            ])
+            source = lab_io.load_pair_reviews(samples)
+            self.assertEqual(source[pair]["near_duplicate"], "")
+            self.assertEqual(summarize_review(metrics, source, 2)["cross_camera_pending_strict_visual_relabel"], 1)
+            lab_io.write_csv(path, lab_io.PAIR_COLUMNS + ["label_basis"], [
+                {"left_id": "a", "right_id": "b", "grouped": "true", "near_duplicate": "false",
+                 "reference": "independent visual review", "label_basis": "visual"}
+            ])
+            source = lab_io.load_pair_reviews(samples)
+            self.assertEqual(source[pair]["near_duplicate"], "false")
+            summary = summarize_review(metrics, source, 2)
+            self.assertEqual(summary["cross_camera_with_visual_label"], 1)
+            self.assertEqual(summary["cross_camera_pending_strict_visual_relabel"], 0)
+
     def test_quota_counts_per_cell_and_keeps_empty_cells(self):
         samples = {f"frame-{index:02d}" for index in range(10)}
         first = min(samples)

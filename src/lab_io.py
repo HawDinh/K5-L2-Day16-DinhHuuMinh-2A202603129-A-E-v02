@@ -2,11 +2,12 @@
 
 import csv
 from collections import defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = ROOT / "outputs"
+PAIR_COLUMNS = ["left_id", "right_id", "grouped", "near_duplicate", "reference"]
 
 
 def read_csv(path, columns=None):
@@ -26,6 +27,31 @@ def write_csv(path, columns, rows):
         writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def load_pair_reviews(samples):
+    reviews = {}
+    for row in read_csv(ROOT / "evidence/pair_review_vu.csv"):
+        if not set(PAIR_COLUMNS).issubset(row):
+            raise ValueError("Invalid pair review header")
+        left, right = sorted((row["left_id"], row["right_id"]))
+        pair = (left, right)
+        if left == right or left not in samples or right not in samples or pair in reviews:
+            raise ValueError(f"Invalid or repeated review pair: {pair}")
+        basis = row.get("label_basis")
+        if basis is None:
+            # Earlier tables used cross-camera labels to record scene context.
+            cameras = {PurePosixPath(samples[s]["source_item_id"]).parents[1].name for s in pair}
+            basis = "visual" if len(cameras) == 1 else "scene_context"
+        label = row["near_duplicate"]
+        if (basis not in ("visual", "scene_context", "") or label not in ("true", "false", "")
+                or (label and (not basis or not row["reference"]))):
+            raise ValueError(f"Invalid review label: {pair}")
+        reviews[pair] = {
+            "near_duplicate": label if basis == "visual" else "",
+            "reference": row["reference"],
+        }
+    return reviews
 
 
 def load_inputs():
