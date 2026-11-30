@@ -92,30 +92,47 @@ Phách đã chạy thử trên `0017` theo [quy tắc và kết quả bàn giao]
 
 ---
 
+<a id="kiem-tra-thi-giac"></a>
+
 ## 5. Kết Quả Kiểm Chứng Độc Lập Các Cặp Ảnh Thực Tế
 
-Phân tích định lượng trực tiếp từ 480 ảnh của chuyến `0017`:
+Phân tích định lượng trực tiếp từ 480 ảnh của chuyến `0017` và kết quả đối chiếu độc lập của Vũ:
 
-| STT | Cặp ảnh kiểm chứng | Loại quan hệ | MAE | Tương quan $\rho$ | Kết quả kiểm độc lập | Nhận xét kỹ thuật |
-| :---: | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | `image_02-000` vs `image_02-001` | Cùng camera, liên tiếp ($\Delta t=0.103$s) | 5.07 | 0.9519 | **ĐỒNG Ý GỘP** | Xe đứng yên, bối cảnh giống hệt nhau $\rightarrow$ Cặp ảnh gần trùng rõ rệt (`near_duplicate=true`). |
-| 2 | `image_02-000` vs `image_02-010` | Cùng camera, cách 10 khung ($\Delta t=1.03$s) | 10.66 | 0.8707 | **ĐỒNG Ý GỘP** | Xe vẫn đứng yên, biến thiên rất nhỏ $\rightarrow$ `near_duplicate=true`. |
-| 3 | `image_02-000` vs `image_02-050` | Cùng camera, cách 50 khung ($\Delta t=5.14$s) | 8.16 | 0.8873 | **ĐỒNG Ý GỘP** | Xe tiếp tục đứng yên, không có đối tượng động lớn di chuyển qua. |
-| 4 | `image_02-000` vs `image_02-119` | Cùng camera, đầu vs cuối ($\Delta t=12.33$s) | 6.91 | 0.9157 | **ĐỒNG Ý GỘP** | Toàn bộ 12 giây xe không di chuyển, tương quan $>0.91$ $\rightarrow$ Cùng 1 cảnh tĩnh (`near_duplicate=true`). |
-| 5 | `image_00-000` vs `image_02-000` | Khác camera (Xám trái vs Màu trái) | 39.15 | 0.6865 | **ĐỒNG Ý GỘP** | Cùng vị trí và thời điểm, sai lệch MAE do định dạng thang xám vs màu. Về mặt cảnh là trùng khớp. |
-| 6 | `image_02-000` vs `image_03-000` | Stereo (Màu trái vs Màu phải) | 31.08 | 0.6519 | **ĐỒNG Ý GỘP** | Hai mắt camera cách nhau 54cm, cùng quan sát bối cảnh xe đang đỗ. |
-| 7 | `image_00-000` vs `image_03-119` | Khác camera & thời gian (Đầu xám trái vs Cuối màu phải) | 37.82 | 0.6120 | **ĐỒNG Ý GỘP** | Giới hạn bao quát toàn bộ 480 ảnh của chuyến 0017 vẫn là 1 cảnh duy nhất. |
+| STT | Cặp ảnh kiểm chứng | Loại quan hệ | MAE | Tương quan $\rho$ | Quyết định thuật toán Phách | Đánh giá trực quan Vũ (`near_duplicate`) | Nhận xét kỹ thuật & Cơ sở nhãn |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| 1 | `image_02-000` vs `image_02-001` | Cùng camera, liên tiếp ($\Delta t=0.103$s) | 5.07 | 0.9519 | `grouped = true` | `true` | **ĐỒNG Ý GỘP**: Xe đứng yên, bối cảnh giống hệt nhau (`visual`). |
+| 2 | `image_02-000` vs `image_02-010` | Cùng camera, cách 10 khung ($\Delta t=1.03$s) | 10.66 | 0.8707 | `grouped = true` | `true` | **ĐỒNG Ý GỘP**: Xe vẫn đứng yên, biến thiên rất nhỏ (`visual`). |
+| 3 | `image_02-000` vs `image_02-050` | Cùng camera, cách 50 khung ($\Delta t=5.14$s) | 8.16 | 0.8873 | `grouped = true` | `true` | **ĐỒNG Ý GỘP**: Bố cục ổn định, không có đối tượng lớn che khuất (`visual`). |
+| 4 | `image_02-000` vs `image_02-119` | Cùng camera, đầu vs cuối ($\Delta t=12.33$s) | 6.91 | 0.9157 | `grouped = true` | `true` | **ĐỒNG Ý GỘP**: Toàn bộ 12 giây xe đứng yên tại ngã tư, tương quan $>0.91$ (`visual`). |
+| 5 | `image_00-000` vs `image_02-000` | Khác camera (Xám trái vs Màu trái) | 39.15 | 0.6865 | `grouped = true` | `true` | **ĐỒNG Ý GỘP**: Cùng camera quang học bên trái, cùng thời điểm, cấu trúc hình học trùng khớp (`visual`). |
+| 6 | `image_02-000` vs `image_03-000` | Stereo (Màu trái vs Màu phải) | 31.08 | 0.6519 | `grouped = true` | `false` | **KHÁC BIỆT THỊ GIÁC**: Do thị sai trục stereo $54$cm làm lệch vị trí pixel của vật thể tiền cảnh $\rightarrow$ không coi là ảnh gần trùng pixel (`visual`). |
+| 7 | `image_00-000` vs `image_01-000` | Stereo (Xám trái vs Xám phải) | 39.75 | 0.6055 | `grouped = true` | `false` | **KHÁC BIỆT THỊ GIÁC**: Tương tự, thị sai stereo làm dịch chuyển các điểm ảnh (`visual`). |
+| 8 | `image_00-000` vs `image_03-119` | Khác camera & thời gian (Đầu xám trái vs Cuối màu phải) | 37.82 | 0.6120 | `grouped = true` | `false` | **CA GỘP SAI THEO TIÊU CHÍ THỊ GIÁC NGHIÊM NGẶT**: Thuật toán gộp chung do cùng chuyến xe đỗ, nhưng mắt người thấy rõ sự khác biệt do góc máy stereo và có xe chạy ngang ngã tư làm thay đổi tiền cảnh (`visual`). |
 
-### Phân tích bất đồng tiềm năng với Phách:
-Nếu thuật toán của Phách đặt quy tắc cứng ngắt cụm khi thời gian $\Delta t > 0.5$s (như trong mô tả thuật toán ban đầu), thuật toán sẽ chia 120 khung này thành nhiều cụm thời gian nhỏ mặc dù xe **hoàn toàn đứng yên**! Vũ ghi nhận đây là điểm thảo luận kỹ thuật quan trọng để Phách bổ sung điều kiện kiểm tra vận tốc OXTS ($v_f < 0.1$ m/s thì không ngắt cảnh dù thời gian trôi qua).
+### Đánh giá bất đồng và độ nhạy của thuật toán:
+- **Đồng thuận bối cảnh chung:** Cả Vũ và Phách đều đồng ý xe đứng yên suốt 12.33 giây tại một ngã tư, đại diện cho **1 cụm bối cảnh duy nhất**.
+- **Đóng góp của Vũ trong kiểm chứng độc lập:**
+  - pHash với ngưỡng Hamming $\le 5$ của Phách chỉ bắt được 1/4 cặp cùng camera (cặp 0 vs 1), trong khi mắt người xác nhận cả 4 cặp đều là ảnh gần trùng do xe đứng yên.
+  - Vũ cung cấp 3 ca `grouped = true, near_duplicate = false` giúp báo cáo có đủ bằng chứng thực tế về trường hợp thuật toán gộp theo bối cảnh xe đỗ nhưng hình ảnh thị giác có sự khác biệt (thị sai stereo và vật thể động di chuyển).
 
 ---
 
-## 6. Trạng Thái observations.csv & Chuyển Giao
+## 6. Trạng Thái observations.csv & Biên Bản Bàn Giao
 
-1. **Tệp `evidence/observations.csv`:** Đã cập nhật đủ **480 dòng** tương ứng với 480 mẫu trong `data_manifest.csv`. Cột `cell_id` được ghi nhận là `ngay_nang`. Cột `scene_id` tiếp tục giữ `unknown` theo đúng nguyên tắc chờ Phách bàn giao mã cảnh thống nhất.
-2. **Bàn giao số liệu:**
-   - Số ảnh ban đầu: 480 ảnh.
-   - Số nhóm sau gộp trong lần chạy thử: 1 cụm ước lượng. [Bảng độ phủ](../outputs/coverage.csv)
-   - Bảng quota: 8 ô, thiếu 7 ô.
-   - Chuyển toàn bộ số liệu trên cho Phúc viết báo cáo và Minh kiểm tra tích hợp bài nộp.
+1. **Xác nhận cấu hình & Biên bản nghiệm thu:**
+   - **Người duyệt & xác nhận:** Tạ Xuân Anh Vũ (Phụ trách Phân loại điều kiện & Kiểm chứng độc lập).
+   - **Ngày xác nhận:** 30/11/2026.
+   - **Bằng chứng:** Quy tắc gộp của Phách đã xử lý chính xác xe đứng yên qua OXTS, bảng `outputs/coverage.csv` và `outputs/review_summary.json` khớp hoàn toàn với `quota.csv`.
+2. **Trạng thái tệp giao nộp:**
+   - [`evidence/quota.csv`](quota.csv): 8 ô điều kiện, giữ 7 ô trống, target dương.
+   - [`evidence/observations.csv`](observations.csv): 480 dòng, cột `cell_id = ngay_nang`, cột `scene_id = unknown` (theo đúng quy định giữ `scene_id=unknown` trong observations gốc của Vũ để làm đối chứng dữ liệu thô).
+   - [`evidence/pair_review_vu.csv`](pair_review_vu.csv): 8 cặp kiểm chứng với đầy đủ nhãn `label_basis = visual`.
+   - [`evidence/pairs.csv`](pairs.csv): Xuất bản tự động từ `src/coverage.py`, gồm 5 cặp `true` và 3 cặp `false`.
+3. **Bàn giao số liệu cho Nhóm trưởng Minh & Phúc viết báo cáo:**
+   - **Đếm trước gộp (Baseline):** 480 ảnh / ô `ngay_nang`.
+   - **Đếm sau gộp (Proposed):** 1 cụm ước lượng (`estimate:kitti-raw-2011_09_26_drive_0017-extract-image_00-0000000000`).
+   - **Lỗ hổng độ phủ (Gaps):**
+     - Ô `ngay_nang`: Thiếu 1 cảnh theo chỉ tiêu quota (target = 2, sau gộp = 1 $\rightarrow$ gap = 1).
+     - 7 ô còn lại: Thiếu toàn bộ 12 cảnh theo chỉ tiêu.
+     - **Tổng thiếu hụt sau gộp:** 13 lượt cảnh theo ô (thay vì 12 nếu chỉ đếm ảnh thô).
+   - **Đánh giá ca gộp sai:** Thuật toán gộp theo vị trí đứng yên nhưng có 3 cặp vi phạm tiêu chuẩn gần trùng thị giác khắt khe do thị sai camera và xe chạy cắt ngang.
