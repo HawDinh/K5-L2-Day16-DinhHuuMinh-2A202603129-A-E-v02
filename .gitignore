@@ -2,3 +2,5 @@
 __pycache__/
 data/
 *.zip
+local_config.json
+.ipynb_checkpoints/

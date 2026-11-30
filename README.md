@@ -4,6 +4,8 @@
 
 Trong bộ KITTI Raw `0017`, **480 ảnh** tương ứng **120 nhóm thời điểm** và **1 cụm cảnh ước lượng**. Ô `ngay_nang` có quota 2. Đếm ảnh cho gap 0, còn đếm theo cụm cho **gap 1 theo ước lượng**. Bảy ô trống thiếu thêm **12 lượt cảnh theo ô**.
 
+Minh đã tích hợp báo cáo của Phúc với code và minh chứng của nhóm. [Notebook chạy toàn bộ quy trình](notebooks/01_tich_hop_de_D.ipynb) · [Hướng dẫn tích hợp](docs/MINH_HANDOFF.md) · [Đề D gốc](docs/DE_D_GOC.md).
+
 ## 1. Vấn đề và nghiên cứu
 
 Đề D hỏi điều kiện nào bị thiếu sau khi tính độ phủ theo cảnh. Các khung liên tiếp và nhiều góc nhìn có thể làm số ảnh tăng dù môi trường quan sát vẫn giống nhau. Nhóm so sánh hai cách đếm trên cùng bộ dữ liệu và cùng quota thời điểm × thời tiết.
@@ -14,13 +16,15 @@ SHA-256 dùng để kiểm tra byte gốc và đối chiếu tệp trùng tuyệ
 
 Toàn bộ 480 PNG thuộc chuyến KITTI Raw `2011_09_26_drive_0017_extract`, gồm 120 ảnh từ mỗi camera `image_00` đến `image_03`. Manifest có mã mẫu, đường dẫn gốc, SHA-256 và thông tin quyền. Cả 480 ảnh được phân vào `ngay_nang`. [Nguồn dữ liệu và cách tải lại](DATA_SOURCE.md) · [Manifest](data_manifest.csv) · [Quan sát](evidence/observations.csv)
 
+Trong quota, mã kế thừa `dem_nang` được hiểu là **trời quang ban đêm**, như nhãn “Đêm · Quang” trên biểu đồ; không có nghĩa ánh nắng vào ban đêm. Giữ mã này thống nhất giữa các bảng; hiện ô này không có ảnh.
+
 KITTI công bố giấy phép CC BY-NC-SA 3.0. Bộ này dùng cho lab phi thương mại, giữ ZIP và ảnh gốc ngoài repo. Ghi công The KITTI Vision Benchmark Suite và Andreas Geiger, Philip Lenz, Christoph Stiller, Raquel Urtasun. [Quyền sử dụng và nguồn trích dẫn](DATA_SOURCE.md#quyen-su-dung)
 
 <a id="chay-lai"></a>
 
 ## 3. Cài đặt và chạy lại
 
-Từ thư mục repo trên PowerShell, thay đường dẫn ZIP theo máy. Lần chạy đã được kiểm với Python 3.12.10 và các phiên bản trong `requirements.txt`.
+Từ thư mục repo trên PowerShell, thay đường dẫn ZIP theo máy. Mã cần Python 3.11 trở lên. Lần tích hợp cuối đã chạy bằng **Python 3.13.5** với các phiên bản được ghim trong `requirements.txt`; môi trường ban đầu của Phách là Python 3.12.10. `outputs/run.json` ghi môi trường thực tế của lần chạy mới nhất.
 
 ```powershell
 python -m venv .venv
@@ -29,10 +33,13 @@ $kittiZip = 'C:\du-lieu\2011_09_26_drive_0017_extract.zip'
 .\.venv\Scripts\python.exe src/grouping.py --zip $kittiZip
 .\.venv\Scripts\python.exe src/coverage.py
 .\.venv\Scripts\python.exe src/plot_coverage.py
+.\.venv\Scripts\python.exe scripts/check_submission.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Ghép một-một theo timestamp gần nhất trong 10 ms quanh `image_02`. Trong 12,330 giây quan sát, tốc độ ngang OXTS cao nhất khoảng 0,014 m/s. Quy tắc giữ đoạn xe đứng yên qua 0,5 giây nếu tốc độ dưới 0,1 m/s, dữ liệu cảm biến đáp ứng cửa sổ 50 ms và bối cảnh ổn định qua lượt kiểm ảnh. Vũ xác nhận cấu hình ngày 30/11/2026. Cả 9 kiểm thử đều đạt. [Thông số lần chạy](outputs/run.json) · [Biên bản xác nhận](evidence/classification_verification_notes.md#ban-giao)
+Ghép một-một theo timestamp gần nhất trong 10 ms quanh `image_02`. Trong 12,330 giây quan sát, tốc độ ngang OXTS cao nhất khoảng 0,014 m/s. Quy tắc giữ đoạn xe đứng yên qua 0,5 giây nếu tốc độ dưới 0,1 m/s, dữ liệu cảm biến đáp ứng cửa sổ 50 ms và bối cảnh ổn định qua lượt kiểm ảnh. Vũ xác nhận cấu hình ngày 30/11/2026. Bộ kiểm thử gồm 9 tình huống của Phách và 4 kiểm tra tích hợp của Minh. [Thông số lần chạy](outputs/run.json) · [Biên bản xác nhận](evidence/classification_verification_notes.md#ban-giao)
+
+Có thể chạy từ notebook thay cho các lệnh riêng: tạo `local_config.json` theo [hướng dẫn](docs/MINH_HANDOFF.md#cách-chạy-notebook), mở notebook bằng Jupyter hoặc trình hỗ trợ notebook và chọn cùng môi trường Python đã cài thư viện. Notebook chạy gộp, thống kê, tạo biểu đồ, kiểm tra bài nộp và kiểm thử; không nhúng ảnh gốc. [Biên bản lần chạy tích hợp](outputs/integration_verification.json).
 
 ## 4. Đối chứng và kết quả
 
@@ -72,12 +79,14 @@ Trong bốn cặp cùng camera được Vũ đánh dấu gần trùng, pHash ch�
 
 Kịch bản demo 3 phút trình bày lần lượt câu hỏi nghiên cứu, lệnh chạy lại, cặp ảnh kiểm, biểu đồ gap và kế hoạch thu bù. [Kịch bản demo](docs/demo.md)
 
+Minh đã chạy lại toàn bộ các ô code notebook và các lệnh tạo kết quả trên máy bằng ZIP 480 ảnh. Đây là kiểm tra quy trình chạy; không thay cho buổi trình bày trực tiếp của nhóm. Biên bản tích hợp ghi số kiểm thử và checksum các tệp kết quả, không lưu ảnh gốc.
+
 | Thành viên | Phần bàn giao |
 |---|---|
 | Văn | Nguồn KITTI, manifest và hướng dẫn xác minh, giải nén |
 | Vũ | Phân loại điều kiện, quota, nhãn 8 cặp và biên bản xác nhận quy tắc |
 | Phách | Mã gộp cảnh, thống kê độ phủ, kiểm thử và hướng dẫn chạy lại |
 | Phúc | Báo cáo, biểu đồ, kế hoạch thu bù và kịch bản demo |
-| Minh | Tích hợp và xác nhận hồ sơ nộp của nhóm |
+| Minh | Ghép thay đổi, xử lý xung đột, notebook tích hợp, kiểm cấu trúc/minh chứng và chạy lại toàn bộ quy trình |
 
-Hồ sơ giữ trạng thái `partial` trong lúc chờ Minh chốt bài nộp. Kết quả hiện tại giữ nguyên cơ sở `estimate`. [Hồ sơ nộp](submission.json)
+Hồ sơ có trạng thái `completed` cho phần thực nghiệm và tài liệu đã hoàn thiện. Kết quả hiện tại vẫn giữ cơ sở `estimate` và các giới hạn ở trên. Nhóm gửi link và trình bày theo thông báo của Lab Coach; việc hoàn thiện repo không có nghĩa đã gửi bài. [Hồ sơ nộp](submission.json)

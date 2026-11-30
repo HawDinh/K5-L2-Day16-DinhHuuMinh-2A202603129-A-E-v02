@@ -1,0 +1,34 @@
+{
+  "schema": "day16-minh-integration-v1",
+  "group_id": "2A202603129",
+  "archive_name": "KITTI_Day16_D_0017_ALL_480_images.zip",
+  "archive_sha256": "b169b029774e8c62dff200ba0d982fed9ee7ec5d4e14fa82c89144bb9dfd6d53",
+  "tests_passed": 13,
+  "strict_handoff_check": "passed",
+  "hash_policy": "Text normalized to LF; PNG bytes unchanged. Original dataset checksums are raw bytes in data_manifest.csv.",
+  "source_sha256": {
+    "src/grouping.py": "666ca38e5a0d9a4145c058cc9589eb9488da03fccb44cd8ea085e98b2a2b1b0c",
+    "src/coverage.py": "ab70a18e41aa0e51eeb5eb8f7ebe4097f0e7fe5639b22c96b5452c912fabe0c8",
+    "src/lab_io.py": "023e6cabb8fa3c985fb8e547a65cce1f77f92078c5ad526fa761e01c72c52c3a",
+    "src/motion.py": "77dce2ad187c7d06eb649b79481234cbea4a11be6c75ac61f28d76ca36cd8b4f",
+    "src/plot_coverage.py": "b2f4a9fe6a8e749bc17538150e9e30750a2244a2ef0a8c5311a2054b86e7b1e6",
+    "scripts/check_submission.py": "e591a2623add73525d187d618e27debc0c0c02ea3886c74f55a0b03846738ca7",
+    "requirements.txt": "83c602c248bd04b3c56d303bbdf680439e1cca53a9e4c2fafc18fc74382189c3",
+    "submission.json": "575656861108812cd8ffd0a59914bf6fed677073cc3b4a347b388b74bb69eaaa",
+    "tests/test_day16.py": "2d6265d7700c5b5bc7af472fdba6b938dc2b405b2c88e21520f3eb827b3e7f56",
+    "tests/test_minh_handoff.py": "c38bdab896e3ab0ce6bc284e965b577a1edee86c04ed9d991ebf7c8426efdb39",
+    "notebooks/01_tich_hop_de_D.ipynb": "2e3016f0dcb5f3780b23a33e95ec6c777dd49dcea79f3655d59c878751455de8"
+  },
+  "output_sha256": {
+    "outputs/groups.csv": "bb9a33682877966c0a916bd53938f4a3212c33429f1c9c07fa5a1b111901e3fa",
+    "outputs/coverage.csv": "2113dd572157967beff61260258d81464f28e360a164341109697f0e2db52d1e",
+    "outputs/pair_metrics.csv": "5f22bbd0543d1a9c44bbc8466721e64c6496f75d01e31be02559ee879947fdc1",
+    "outputs/grouped_observations.csv": "247a06c8feb15b2142dcd69702544039720ac7032bd00bbf1429565cd4e7cc91",
+    "outputs/review_summary.json": "6d58e53e47bccbedafd858c6d7ad205eb55d63cd13ca40c44a3a350c5fb26364",
+    "outputs/run.json": "72d572c125211b6634e099838b408e58a9773012ddd776c37612255b2926ce86",
+    "outputs/coverage_gap.png": "b4239592b75de8d60e533f9b5d0335ad1d1e70f7a40452a60580df6049ae34f4",
+    "evidence/pairs.csv": "c07149605ca0674a6dc84a3c6e13e7d19b447ae19aeb7d9c4121a3cb4228a5a2"
+  },
+  "scene_basis": "estimate",
+  "notes": "One stationary drive; eight reviewed pairs. No independent ground-truth scene labels."
+}

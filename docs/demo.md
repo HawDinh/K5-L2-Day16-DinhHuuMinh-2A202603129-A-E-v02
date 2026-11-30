@@ -4,6 +4,8 @@
 
 Cài thư viện trước và đặt biến `$kittiZip` theo [README](../README.md#chay-lai). Mở sẵn [bảng độ phủ](../outputs/coverage.csv), [biểu đồ gap](../outputs/coverage_gap.png) và [biên bản của Vũ](../evidence/classification_verification_notes.md#kiem-tra-thi-giac). Nếu chiếu ảnh minh họa trong buổi lab, mở hai ảnh từ ZIP hoặc bản giải nén cục bộ theo quyền sử dụng của nhóm.
 
+Có thể chạy [notebook tích hợp của Minh](../notebooks/01_tich_hop_de_D.ipynb) thay cho các lệnh rời. Lần tích hợp dùng Python 3.13.5 và 13 kiểm thử; xem [biên bản chạy](../outputs/integration_verification.json). Không coi một cụm ước lượng là một cảnh đã có nhãn chuẩn. Mã quota `dem_nang` được hiển thị là trời quang ban đêm, không phải ánh nắng ban đêm.
+
 | Thời gian | Thao tác và lời dẫn |
 |---|---|
 | **0:00–0:30** | Nêu câu hỏi. “Nếu mỗi camera ghi nhiều khung của cùng một bối cảnh thì số ảnh có thể làm một ô trông như đã đủ độ phủ.” |

@@ -45,3 +45,5 @@ Gói bàn giao nội bộ gồm toàn bộ 480 PNG, metadata TXT, data_manifest.
 ## Tích hợp với phần của nhóm
 
 Phạm vi hiện tại là 480 ảnh từ bốn camera của chuyến `0017`. Vũ đã phân loại điều kiện, kiểm tám cặp và ghi xác nhận quy tắc gộp. Phách xuất 120 nhóm thời điểm và một cụm cảnh ước lượng. Run hiện có 0 cảnh xác minh. [Báo cáo tổng hợp](README.md) · [Biên bản bàn giao](evidence/classification_verification_notes.md#ban-giao)
+
+Minh đã chạy lại gói bàn giao `KITTI_Day16_D_0017_ALL_480_images.zip`, SHA-256 `b169b029774e8c62dff200ba0d982fed9ee7ec5d4e14fa82c89144bb9dfd6d53`. Hash ZIP khác gói nguồn vì được đóng lại; toàn bộ 480 PNG vẫn khớp checksum manifest. `outputs/run.json` ghi hash và môi trường chạy thực tế. [Notebook và hướng dẫn tích hợp](docs/MINH_HANDOFF.md).
