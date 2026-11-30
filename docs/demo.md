@@ -22,6 +22,10 @@ Cài thư viện trước và đặt biến `$kittiZip` theo [README](../README.
 
 Nếu máy demo gặp lỗi đọc ZIP, trình bày từ các bảng đã lưu, ghi rõ demo đang dùng kết quả lần chạy trước. [Thông tin lần chạy](../outputs/run.json)
 
+### Checklist bàn giao của Phúc
+
+Trước khi trình bày, kiểm tra ba điểm chính: biểu đồ `coverage_gap.png` hiển thị gap của từng ô; phần kết luận phân biệt rõ kết quả theo ảnh với kết quả sau khi gộp cảnh; và phần giới hạn nêu rõ hiện mới có một cụm cảnh ước lượng, chưa có cảnh xác minh độc lập. Khi kết thúc, nhấn mạnh kế hoạch ưu tiên bổ sung các ô đang thiếu hai cảnh trước.
+
 ### Tìm đúng ảnh của cặp minh họa
 
 Trong ZIP `0017`, tìm dưới `2011_09_26/2011_09_26_drive_0017_extract/`:
