@@ -1,0 +1,26 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "2A202603129",
+  "track": "D",
+  "status": "partial",
+  "protocol": {
+    "pool": "KITTI Raw 2011_09_26_drive_0048_extract",
+    "evaluation_unit": "scene",
+    "baseline": {
+      "name": "Đếm ảnh trước khi gộp",
+      "seed": null
+    },
+    "proposed": {
+      "name": "Đếm cảnh sau khi gộp",
+      "seed": null
+    },
+    "split_rule": "So sánh hai cách đếm trên cùng tập ảnh và cùng các ô điều kiện.",
+    "verification_rule": "Đối chiếu timestamp camera, dữ liệu cảm biến OXTS và kiểm chứng trực quan ảnh gần trùng.",
+    "scene_basis": "estimate",
+    "coverage_axes": [
+      "thoi_diem",
+      "thoi_tiet"
+    ],
+    "grouping_rule": "Gộp các ảnh gần trùng trong phạm vi dt <= 0.5s và khoảng cách xe di chuyển ds <= 2.0m."
+  }
+}
