@@ -1,0 +1,10 @@
+cell_id,target,before,unique_sha256,verified,estimated,scene_unknown_images,unassigned,after,gap_before,gap,basis,scope
+ngay_nang,2,12,12,0,8,12,0,8,0,0,estimate,quota
+ngay_ram,2,0,0,0,0,0,0,0,2,2,verified,quota
+ngay_mua,2,0,0,0,0,0,0,0,2,2,verified,quota
+ngay_suong,1,0,0,0,0,0,0,0,1,1,verified,quota
+dem_nang,2,0,0,0,0,0,0,0,2,2,verified,quota
+dem_ram,2,0,0,0,0,0,0,0,2,2,verified,quota
+dem_mua,2,0,0,0,0,0,0,0,2,2,verified,quota
+dem_suong,1,0,0,0,0,0,0,0,1,1,verified,quota
+unknown,,0,0,0,0,0,0,0,,,verified,unknown

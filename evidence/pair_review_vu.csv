@@ -1,0 +1,8 @@
+left_id,right_id,grouped,near_duplicate,reference
+kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000000,kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000001,true,true,evidence/classification_verification_notes.md
+kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000000,kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000003,true,true,evidence/classification_verification_notes.md
+kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000012,kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000013,true,true,evidence/classification_verification_notes.md
+kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000024,kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000025,true,true,evidence/classification_verification_notes.md
+kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000003,kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000012,true,false,evidence/classification_verification_notes.md
+kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000015,kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000024,true,false,evidence/classification_verification_notes.md
+kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000000,kitti-raw-2011_09_26_drive_0048-extract-image_02-0000000027,true,false,evidence/classification_verification_notes.md

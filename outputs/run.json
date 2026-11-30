@@ -1,0 +1,21 @@
+{
+  "pool": "KITTI Raw 2011_09_26_drive_0048_extract",
+  "hash_bits": 64,
+  "hamming_threshold": 5,
+  "max_delta_s_m": 2.0,
+  "max_delta_t_s": 0.5,
+  "max_oxts_extrapolation_s": 0.1,
+  "extrapolated_frames": 1,
+  "seed": null,
+  "python": "3.12.10",
+  "libraries": {
+    "ImageHash": "4.3.2",
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "archive_sha256": "871f3ef40d04aebfabbf50e3c2b9e774c816aa8c53365a2037ef4d40849002a6",
+  "samples": 12,
+  "unique_sha256": 12
+}

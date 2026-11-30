@@ -11,8 +11,11 @@
       "seed": null
     },
     "proposed": {
-      "name": "Đếm cảnh sau khi gộp",
-      "seed": null
+      "name": "Cảnh xác minh hoặc cụm pHash giới hạn theo thời gian và quãng đường KITTI OXTS",
+      "seed": null,
+      "hamming_threshold": 5,
+      "max_delta_t_s": 0.5,
+      "max_delta_s_m": 2.0
     },
     "split_rule": "So sánh hai cách đếm trên cùng tập ảnh và cùng các ô điều kiện.",
     "verification_rule": "Đối chiếu timestamp camera, dữ liệu cảm biến OXTS và kiểm chứng trực quan ảnh gần trùng.",
@@ -21,6 +24,6 @@
       "thoi_diem",
       "thoi_tiet"
     ],
-    "grouping_rule": "Gộp các ảnh gần trùng trong phạm vi dt <= 0.5s và khoảng cách xe di chuyển ds <= 2.0m."
+    "grouping_rule": "Ưu tiên scene_id xác minh. Với mẫu chưa có mã cảnh, duyệt ID tăng dần trong cùng chuyến; mọi cặp trong cụm phải thỏa Hamming <= 5, dt <= 0.5s và quãng đường từ OXTS <= 2.0m. Báo mã cụm estimate."
   }
 }
