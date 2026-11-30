@@ -1,0 +1,24 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "2A202603129",
+  "track": "D",
+  "status": "partial",
+  "protocol": {
+    "pool": "kitti-raw-2011_09_26_drive_0048-extract-image_02-manifest-v1",
+    "evaluation_unit": "scene",
+    "baseline": {
+      "name": "Đếm sample_id phân biệt theo ô, đối chứng bổ sung bằng SHA-256",
+      "seed": null
+    },
+    "proposed": {
+      "name": "Mã cảnh đã xác minh hoặc cụm complete-link pHash 64 bit",
+      "seed": null,
+      "hamming_threshold": 5
+    },
+    "split_rule": "Cùng 12 ảnh pool và cùng quota cho hai phép đếm. Không huấn luyện hoặc chỉnh ngưỡng bằng nhãn kiểm.",
+    "verification_rule": "Codex đối chiếu ảnh theo bố cục và vật thể nổi bật trước khi đọc hash. Cần lượt kiểm độc lập của thành viên để xác nhận.",
+    "scene_basis": "estimate",
+    "coverage_axes": ["loai_tuyen", "thoi_diem"],
+    "grouping_rule": "Ưu tiên scene_id đã xác minh. Với scene_id unknown, duyệt ID tăng dần trong cùng group_id có căn cứ và đưa vào cụm đầu tiên có mọi khoảng cách Hamming không quá 5. Không nối cụm ước lượng vào cảnh đã xác minh."
+  }
+}

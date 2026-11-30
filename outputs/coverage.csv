@@ -1,0 +1,8 @@
+cell_id,target,before,unique_sha256,verified,estimated,unassigned,after,gap_before,gap,basis,scope
+city_day,8,12,12,0,8,0,8,0,0,estimate,quota
+residential_day,8,0,0,0,0,0,0,8,8,verified,quota
+road_day,8,0,0,0,0,0,0,8,8,verified,quota
+city_night,4,0,0,0,0,0,0,4,4,verified,quota
+residential_night,4,0,0,0,0,0,0,4,4,verified,quota
+road_night,4,0,0,0,0,0,0,4,4,verified,quota
+unknown,,0,0,0,0,0,0,,,verified,unknown
