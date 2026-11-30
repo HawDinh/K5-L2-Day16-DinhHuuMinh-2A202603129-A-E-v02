@@ -1,0 +1,35 @@
+{
+  "pool": "KITTI Raw 2011_09_26_drive_0017_extract; all 480 PNGs from image_00, image_01, image_02, image_03",
+  "archive_sha256": "a2b16452cbf4254fce0d6947b0652eae45d946b835c8f83fe818d9b0e79a85ce",
+  "parameters": {
+    "reference_camera": "image_02",
+    "camera_tolerance_ms": 10,
+    "oxts_tolerance_ms": 50,
+    "stopped_speed_mps": 0.1,
+    "moving_max_s": 0.5,
+    "moving_max_m": 2.0,
+    "phash_threshold": 5
+  },
+  "python": "3.12.10",
+  "libraries": {
+    "ImageHash": "4.3.2",
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "PyWavelets": "1.10.0"
+  },
+  "samples": 480,
+  "unique_sha256": 480,
+  "observations": 120,
+  "complete_four_camera_observations": 120,
+  "max_abs_camera_offset_ms": {
+    "image_00": 8.84608,
+    "image_01": 8.467712,
+    "image_02": 0.0,
+    "image_03": 0.644352
+  },
+  "reference_span_s": 12.330049792,
+  "reference_span_max_oxts_speed_mps": 0.01390286158142228,
+  "estimated_groups": 1,
+  "pair_review_rows": 8
+}

@@ -11,16 +11,25 @@
       "seed": null
     },
     "proposed": {
-      "name": "Đếm cảnh sau khi gộp",
-      "seed": null
+      "name": "Gộp cảnh KITTI 0017 theo timestamp, chuyển động OXTS và kiểm bối cảnh",
+      "seed": null,
+      "parameters": {
+        "reference_camera": "image_02",
+        "camera_tolerance_ms": 10,
+        "oxts_tolerance_ms": 50,
+        "stopped_speed_mps": 0.1,
+        "moving_max_s": 0.5,
+        "moving_max_m": 2.0,
+        "phash_threshold": 5
+      }
     },
     "split_rule": "So sánh hai cách đếm trên cùng tập ảnh và cùng các ô điều kiện.",
-    "verification_rule": "Đối chiếu timestamp camera, dữ liệu cảm biến OXTS và kiểm chứng trực quan ảnh gần trùng.",
+    "verification_rule": "Kiểm bối cảnh và OXTS để đánh giá cùng cảnh. Dùng pHash 64 bit, Hamming <= 5 để tìm cặp ứng viên gần trùng rồi đối chiếu nhãn trực quan độc lập.",
     "scene_basis": "estimate",
     "coverage_axes": [
       "thoi_diem",
       "thoi_tiet"
     ],
-    "grouping_rule": "Gộp các ảnh gần trùng trong phạm vi dt <= 0.5s và khoảng cách xe di chuyển ds <= 2.0m."
+    "grouping_rule": "Cấu hình thử nghiệm chờ Vũ và Phách xác nhận. Ghép một-một theo timestamp gần nhất trong 10 ms quanh image_02. Giữ đoạn đứng yên dù quá 0,5 s khi tốc độ ngang OXTS dưới 0,1 m/s, dữ liệu OXTS liên tục trong 50 ms và bối cảnh ổn định qua kiểm ảnh. Đoạn di chuyển có ngưỡng 0,5 s và 2 m từ mốc đầu. Ưu tiên mã cảnh xác minh và ghi estimate cho cụm suy ra."
   }
 }

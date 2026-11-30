@@ -51,7 +51,7 @@ Nhóm duy trì 2 trục điều kiện chuẩn hóa: **Thời điểm (`thoi_die
 
 | `cell_id` | `target` (Cảnh mục tiêu) | Số ảnh hiện có | Số cảnh thực tế (sau gộp) | Lỗ hổng độ phủ (Thiếu) |
 | :--- | :---: | :---: | :---: | :---: |
-| `ngay_nang` | 2 | 480 | **1 cảnh** (hoặc 1~2 cụm) | **Đạt chỉ tiêu ảnh nhưng thiếu độ đa dạng cảnh** |
+| `ngay_nang` | 2 | 480 | **1 cụm ước lượng, 0 cảnh xác minh** | **Thiếu 1 cảnh theo ước lượng** |
 | `ngay_ram` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `ngay_mua` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `ngay_suong` | 1 | 0 | 0 | **Thiếu 1 cảnh** |
@@ -59,7 +59,7 @@ Nhóm duy trì 2 trục điều kiện chuẩn hóa: **Thời điểm (`thoi_die
 | `dem_ram` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `dem_mua` | 2 | 0 | 0 | **Thiếu 2 cảnh** |
 | `dem_suong` | 1 | 0 | 0 | **Thiếu 1 cảnh** |
-| **Tổng cộng** | **14** | **480** | **1** | **Thiếu 13 cảnh** |
+| **Tổng cộng** | **14** | **480** | **1 cụm ước lượng** | **Thiếu 13 lượt cảnh theo ô, gồm 1 lượt ước lượng** |
 
 ### 3.2. Đánh giá hiện tượng "Ảo tưởng độ phủ do ảnh gần trùng"
 
@@ -67,8 +67,7 @@ Nhóm duy trì 2 trục điều kiện chuẩn hóa: **Thời điểm (`thoi_die
    - Bộ dữ liệu có tới **480 ảnh**, tạo cảm giác kho dữ liệu đã rất phong phú và đủ lớn cho huấn luyện/kiểm thử.
 2. **Sau khi gộp (Proposed: Đếm theo cảnh thực tế):**
    - Vì xe dừng yên tại một vị trí suốt 12.33 giây, 4 camera chỉ ghi nhận một góc nhìn tĩnh không đổi.
-   - Toàn bộ 480 ảnh thực chất chỉ đại diện cho **1 cảnh duy nhất** (`scene_01`).
-   - Đếm theo cảnh cho thấy độ phủ thực sự bị thu hẹp đột ngột từ 480 ảnh xuống 1 cảnh.
+   - Lần chạy của Phách cho **1 cụm ước lượng**. Việc cấp mã cảnh xác minh chờ Vũ và Phách xác nhận.
 3. **Phát hiện lỗ hổng nghiêm trọng:**
    - 7 trên tổng số 8 ô điều kiện (87.5% không gian ODD) hoàn toàn không có dữ liệu (độ phủ 0%).
    - Tập dữ liệu bị thiên lệch cực độ (extreme bias) vào duy nhất điều kiện ban ngày nắng tại một địa điểm dừng đỗ.
@@ -77,6 +76,8 @@ Nhóm duy trì 2 trục điều kiện chuẩn hóa: **Thời điểm (`thoi_die
 ---
 
 ## 4. Xử Lý Đa Camera & Thống Nhất Định Nghĩa Cảnh Với Phách
+
+Phách đã chạy thử trên `0017` theo [quy tắc và kết quả bàn giao](../docs/grouping_method.md). Cấu hình dùng `image_02` làm mốc ghép 10 ms, và giữ đoạn xe đứng yên qua 0,5 giây nếu OXTS cùng lượt xem bối cảnh đáp ứng tiêu chí. Quy tắc thử nghiệm đang chờ Vũ xác nhận. Các nhận xét ước tính số cảnh trong mục 3 là giả thuyết của lượt phân loại. [Kết quả gộp và gap thực nghiệm](../outputs/coverage.csv)
 
 Đối với bộ dữ liệu 4 camera của chuyến 0017, Vũ đề xuất nguyên tắc gộp cảnh đa chiều:
 
@@ -115,6 +116,6 @@ Nếu thuật toán của Phách đặt quy tắc cứng ngắt cụm khi thời
 1. **Tệp `evidence/observations.csv`:** Đã cập nhật đủ **480 dòng** tương ứng với 480 mẫu trong `data_manifest.csv`. Cột `cell_id` được ghi nhận là `ngay_nang`. Cột `scene_id` tiếp tục giữ `unknown` theo đúng nguyên tắc chờ Phách bàn giao mã cảnh thống nhất.
 2. **Bàn giao số liệu:**
    - Số ảnh ban đầu: 480 ảnh.
-   - Số cảnh sau gộp: 1 cảnh (nếu gộp trọn chuyến đứng yên) hoặc số cụm theo Phách chốt.
+   - Số nhóm sau gộp trong lần chạy thử: 1 cụm ước lượng. [Bảng độ phủ](../outputs/coverage.csv)
    - Bảng quota: 8 ô, thiếu 7 ô.
    - Chuyển toàn bộ số liệu trên cho Phúc viết báo cáo và Minh kiểm tra tích hợp bài nộp.
